@@ -112,6 +112,7 @@ Use these when you need more than the template gives you. None of them are neede
 - [Failure Tags](toolkit/failure-tags.md): a shared vocabulary for what went wrong
 - [Choosing Graders](toolkit/choosing-graders.md): code checks, AI judges or human review, and how to check a judge against your own labels
 - [Trace Capture](toolkit/trace-capture.md): turn your agent's real traces (OpenTelemetry, Langfuse, LangSmith) into draft cases, each labelled with what it can be used for
+- [Keep It Living](toolkit/keep-it-living.md): when to revisit the stakes and bars after launch, and how to spot the changes that should reopen them
 
 **Use-case packs.** Each one lists typical stakes, failure modes to look for, checks by question, test data mix and default pass bars. Use them to find extra example cases for section 5.
 

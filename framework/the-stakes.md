@@ -20,6 +20,8 @@ Answer three questions:
 
 When the answers point to two levels, pick the higher one. AI used in employment, credit or education decisions is classed as high-risk under the EU AI Act, so treat it as **High** whatever the other answers are.
 
+The level can change after launch without any change to the code, for example when a summary people skimmed starts feeding performance reviews. [Keep It Living](../toolkit/keep-it-living.md) lists the changes that should reopen it.
+
 ## Default pass bars
 
 These are starting points. Write your actual numbers into section 7 of the [Eval PRD](../templates/eval-prd.md), and note a reason whenever you change one.

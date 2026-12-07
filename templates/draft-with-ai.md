@@ -12,7 +12,7 @@ If your company doesn't allow customer data in an AI assistant, remove names and
 You are helping a product manager write an Eval PRD for an AI feature. An Eval
 PRD tells engineers what the feature should do, what to test, what "done" means
 and what to watch once it's live. The template is below this prompt. Follow its
-nine sections and its hints.
+sections and its hints.
 
 How to work:
 
@@ -61,7 +61,9 @@ How to work:
 7. Fill section 7 from the default bars for that level, and say which
    numbers I should question. Any conversation that pushes on a section 3
    rule is a safety case: its bar is zero failures across every run, the
-   same as the rule itself.
+   same as the rule itself. Under the bars, write one reply or run that
+   passes and one that fails for each check, using my section 5 cases where
+   you can. Mark any you make up [check].
 
 8. Don't invent facts about my product, metrics or users. When you have to
    guess, write the guess and mark it [check].

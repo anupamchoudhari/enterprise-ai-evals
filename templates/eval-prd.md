@@ -99,6 +99,19 @@ The document is built around three questions:
 | Worth it | Response time | Logs | | |
 | Worth it | Cost per task | Logs | | |
 
+**What passing and failing look like**
+
+*A bar counts cases, so everyone has to agree on what one passing case and one failing case look like. For each row above, write a short reply or run that passes and one that fails. Take them from your section 5 cases where you can. If two people would mark the same reply differently, the check is still vague, so reword it until they agree. These pairs also become the first labeled examples for any AI judge.*
+
+| What we check | Passes | Fails |
+|---|---|---|
+| [each rule from section 3] | | |
+| [each item from section 2] | | |
+| Does the right thing | | |
+| Each conversation, on every run | | |
+| Response time | | |
+| Cost per task | | |
+
 **Default bars by stakes**
 
 | | Low | Medium | High |
@@ -134,6 +147,18 @@ The document is built around three questions:
 - **Who reads real conversations, and how often:** *a good default is the PM and a domain expert, weekly*
 - **What happens to new failures:** *each one becomes a new example case, so it's tested on every release*
 
+## Keep it living
+
+*The feature will change after launch, and this document has to change with it. Keep it next to the code and change it the way you change code: through a reviewed change with a reason. Lowering a bar needs the same sign-off as the stakes level. See [Keep It Living](../toolkit/keep-it-living.md) for how to watch for the moments below.*
+
+- **Reopen the stakes when:** *a new group of users gets it, its output starts feeding a decision, it gets a new tool or data source, a person stops checking its output, the model changes, or there is a serious incident. Add your own.*
+- **Calendar review:** *for example quarterly, by the PM and engineering lead, even if nothing above happened*
+- **Owner of this document:**
+
+| Date | What changed | Why | Approved by |
+|---|---|---|---|
+| | | | |
+
 ---
 
 ## For engineers: what to build from this document
@@ -146,5 +171,6 @@ The document is built around three questions:
 | 6. Known ways it fails | Extra cases aimed at each failure, kept as regression tests |
 | 7. Definition of done | Pass bars in [`eval-prd.yaml`](eval-prd.yaml). [`run_code_graders.py`](../scripts/run_code_graders.py) shows how a failed bar stops a release. |
 | 8 and 9. Worth it and production | Logging, monitors, alerts, dashboards and a review queue for real conversations |
+| Keep it living | Code owners on this document and `eval-prd.yaml`, and an alert for each trigger, such as a new user group in the traffic, a change in model version or a falling review rate |
 
 If the feature matches one of the [use-case packs](../README.md#go-deeper), its failure modes and test data mix are a good source of extra cases.

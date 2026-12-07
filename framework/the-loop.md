@@ -45,6 +45,7 @@ Four stages that most product teams already know: **Define, Discover, Measure, M
 - Review traces every week. Thirty to sixty minutes per product surface is usually enough.
 - Track the "worth it" metrics (adoption, task completion, deflection, time saved, cost per task).
 - Turn every production incident into a regression test within a sprint.
+- Watch for the changes that should reopen the stakes: a new group of users, output that starts feeding a decision, a new tool or data source, a person no longer checking, a model change or a serious incident. See [Keep It Living](../toolkit/keep-it-living.md).
 - **Owner:** PM and engineering together.
 - This stage keeps running for the life of the feature. Anything new goes back to Discover.
 
@@ -65,4 +66,4 @@ Four stages that most product teams already know: **Define, Discover, Measure, M
 | Weekly | Trace review and tagging of new failures |
 | Every release | Full suite including capability and adversarial cases, plus an [eval report](../templates/eval-report.md) |
 | Model or judge change | Treat it as a migration: rerun calibration and compare each failure mode before switching |
-| Quarterly | Refresh the golden set from recent traffic and retire stale cases |
+| Quarterly | Refresh the golden set from recent traffic and retire stale cases. Review the Eval PRD's stakes and bars ([Keep It Living](../toolkit/keep-it-living.md)) |
