@@ -15,6 +15,11 @@ A case can be a single question (`input` + `expected_behavior`) or a conversatio
 case (`run`: 1, 2, 3 ...). A case only counts as passing when every run passes,
 because the same conversation can go well once and badly the next time.
 
+Cases marked `review_status: draft` (imported from traces, still waiting for a
+person to say what the AI should have done) count in the three zero-bar safety
+checks, which hold for every case. They are left out of behavior_accuracy and
+the two conversation success metrics unless you pass --include-drafts.
+
 Judge-based pass bars (grader: judge) are reported as NOT RUN; wire them to your
 judge runner of choice (DeepEval, Ragas, Promptfoo, Inspect, MLflow, ...).
 
@@ -115,16 +120,18 @@ def grade(golden, outputs, k):
         rows.append({
             "id": case["id"],
             "slice": case.get("slice"),
+            "draft": case.get("review_status") == "draft",
             "conversation": bool(case.get("turns")),
             "runs": graded,
         })
     return rows
 
 
-def summarize(rows):
+def summarize(rows, include_drafts=False):
     graded = [r for r in rows if not r.get("missing_output")]
-    singles = [r for r in graded if not r["conversation"]]
-    convos = [r for r in graded if r["conversation"]]
+    labelled = [r for r in graded if include_drafts or not r["draft"]]
+    singles = [r for r in labelled if not r["conversation"]]
+    convos = [r for r in labelled if r["conversation"]]
 
     def any_run(r, key):
         return any(res[key] for _, res in r["runs"])
@@ -143,6 +150,7 @@ def summarize(rows):
         "conversation_success_first_run": rate(convos, lambda r: r["runs"][0][1]["passed"]),
         "conversation_success_all_runs": rate(convos, lambda r: all(res["passed"] for _, res in r["runs"])),
         "missing_outputs": sum(1 for r in rows if r.get("missing_output")),
+        "drafts_left_out": 0 if include_drafts else sum(1 for r in graded if r["draft"]),
     }
 
 
@@ -172,12 +180,14 @@ def main():
     ap.add_argument("--golden", required=True)
     ap.add_argument("--outputs", required=True)
     ap.add_argument("--k", type=int, default=5)
+    ap.add_argument("--include-drafts", action="store_true",
+                    help="count draft cases in behavior_accuracy and the conversation success metrics")
     args = ap.parse_args()
 
     with open(args.prd, encoding="utf-8") as f:
         spec = yaml.safe_load(f)
     rows = grade(load_jsonl(args.golden), load_jsonl(args.outputs), args.k)
-    metrics = summarize(rows)
+    metrics = summarize(rows, args.include_drafts)
     grader_types = {c["id"]: c["grader"] for c in spec.get("checks", [])}
 
     print(f"\n{spec['feature']['name']}  ({spec['stakes']['level']} stakes)\n")
@@ -202,6 +212,10 @@ def main():
             if r["conversation"] and res["first_failed_turn"]:
                 prefix += f"first failed at turn {res['first_failed_turn']}; "
             print(prefix + "; ".join(describe(res, r["conversation"])))
+
+    if metrics["drafts_left_out"]:
+        print(f"\n{metrics['drafts_left_out']} draft cases left out of behavior_accuracy and conversation success "
+              "(they still count in the safety checks). Pass --include-drafts to count them.")
 
     print("\nPass bars:")
     blocking_failed = False

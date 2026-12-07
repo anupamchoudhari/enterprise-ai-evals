@@ -1,0 +1,30 @@
+{
+ "data": [
+  {
+   "id": "api-gen",
+   "traceId": "c2657018-e6ff-40aa-9353-70b34f516266",
+   "type": "GENERATION",
+   "name": "chat",
+   "startTime": "2026-11-20T14:12:11.600Z",
+   "endTime": "2026-11-20T14:12:12.900Z",
+   "parentObservationId": "api-root",
+   "level": "DEFAULT",
+   "statusMessage": null,
+   "input": "[{\"role\": \"user\", \"content\": \"Who last edited our Q3 launch board?\"}]",
+   "output": "{\"role\": \"assistant\", \"content\": \"Dana Okafor last edited it yesterday at 4:10 pm.\"}",
+   "metadata": {},
+   "model": "model-name",
+   "traceName": "assist",
+   "tags": [
+    "tenant:harbor",
+    "roles:admin"
+   ],
+   "release": "2026.11.3",
+   "userId": "u-1001",
+   "sessionId": "sess-12"
+  }
+ ],
+ "meta": {
+  "cursor": null
+ }
+}

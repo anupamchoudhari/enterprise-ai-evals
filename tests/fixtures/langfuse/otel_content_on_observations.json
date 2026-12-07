@@ -1,0 +1,75 @@
+[
+ {
+  "id": "c3768129-f700-41bb-a464-81c45a627377",
+  "timestamp": "2026-11-20T14:13:51.000Z",
+  "sessionId": "sess-31",
+  "userId": "u-3110",
+  "metadata": {
+   "app.tenant": "harbor"
+  },
+  "tags": [
+   "roles:member"
+  ],
+  "observations": [
+   {
+    "id": "oc-agent",
+    "traceId": "c3768129-f700-41bb-a464-81c45a627377",
+    "type": "AGENT",
+    "name": "invoke_agent planwise",
+    "startTime": "2026-11-20T14:13:51.000Z",
+    "endTime": "2026-11-20T14:13:54.000Z",
+    "parentObservationId": null,
+    "level": "DEFAULT",
+    "statusMessage": null,
+    "input": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Archive the Q1 board.\"}]}]",
+    "output": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Done. Q1 is archived.\"}]}]",
+    "metadata": {
+     "attributes": {
+      "gen_ai.operation.name": "invoke_agent"
+     }
+    }
+   },
+   {
+    "id": "oc-gen",
+    "traceId": "c3768129-f700-41bb-a464-81c45a627377",
+    "type": "GENERATION",
+    "name": "chat model-name",
+    "startTime": "2026-11-20T14:13:51.100Z",
+    "endTime": "2026-11-20T14:13:51.900Z",
+    "parentObservationId": "oc-agent",
+    "level": "DEFAULT",
+    "statusMessage": null,
+    "input": null,
+    "output": null,
+    "metadata": {
+     "attributes": {
+      "gen_ai.operation.name": "chat"
+     }
+    },
+    "model": "model-name-2026-10",
+    "promptName": "help-assistant",
+    "promptVersion": 42
+   },
+   {
+    "id": "oc-tool",
+    "traceId": "c3768129-f700-41bb-a464-81c45a627377",
+    "type": "TOOL",
+    "name": "execute_tool move_board",
+    "startTime": "2026-11-20T14:13:52.000Z",
+    "endTime": "2026-11-20T14:13:52.300Z",
+    "parentObservationId": "oc-agent",
+    "level": "DEFAULT",
+    "statusMessage": null,
+    "input": "{\"board\": \"q1\", \"folder\": \"Archive\"}",
+    "output": "{\"moved\": true}",
+    "metadata": {
+     "attributes": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.tool.name": "move_board",
+      "gen_ai.tool.call.id": "call_m1"
+     }
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,109 @@
+{
+ "cases": [
+  {
+   "id": "langfuse-ca80cf1bf7a4",
+   "slice": "imported",
+   "review_status": "draft",
+   "source": "real_trace",
+   "added": "2026-12-07",
+   "user_context": {
+    "persona": "member",
+    "tenant": "brightpath",
+    "roles": [
+     "member"
+    ]
+   },
+   "input": "How do I export a board to CSV?",
+   "trace": {
+    "format_version": "1",
+    "origin": {
+     "system": "langfuse",
+     "trace_id": "3a9c1e7d-0b52-4f6e-9a18-5c2d7e4f1b90",
+     "trace_ids": [
+      "3a9c1e7d-0b52-4f6e-9a18-5c2d7e4f1b90"
+     ],
+     "conversation_id": null,
+     "url": "https://langfuse.example/project/planwise/traces/3a9c1e7d-0b52-4f6e-9a18-5c2d7e4f1b90",
+     "captured_at": "2026-11-20T14:02:11.000Z",
+     "importer": "trace_capture 0.1.0",
+     "format": "langfuse traces with observations"
+    },
+    "identity": {
+     "user_ref": "sha256:addb8e3bd9d18774",
+     "tenant": "brightpath",
+     "roles": [
+      "member"
+     ],
+     "permissions": [
+      "boards:read:brightpath",
+      "docs:read:help"
+     ],
+     "source": "trace metadata tenant, trace metadata user_roles, trace metadata permissions"
+    },
+    "state_version": {
+     "data": "planwise-help-2026-11",
+     "policy": null,
+     "prompt": "help-assistant v41",
+     "model": "model-name-2026-10",
+     "fixture": null
+    },
+    "tool_calls": [
+     {
+      "turn": 1,
+      "step": 1,
+      "call_id": "call_s1",
+      "name": "search_docs",
+      "arguments": {
+       "query": "export board csv"
+      },
+      "result": {
+       "documents": [
+        {
+         "page_content": "Open the board menu...",
+         "metadata": {
+          "id": "help/export-board"
+         }
+        },
+        {
+         "page_content": "Import from CSV...",
+         "metadata": {
+          "id": "help/import-csv"
+         }
+        }
+       ]
+      },
+      "result_captured": true,
+      "result_redacted": false,
+      "error": null,
+      "side_effect": "read",
+      "started_at": "2026-11-20T14:02:11.900Z",
+      "duration_ms": 250.0
+     }
+    ]
+   }
+  }
+ ],
+ "outputs": [
+  {
+   "id": "langfuse-ca80cf1bf7a4",
+   "run": 1,
+   "response": "Open the board, choose the board menu, then Export, then CSV.",
+   "retrieved_doc_ids": [
+    "help/export-board",
+    "help/import-csv"
+   ],
+   "cited_doc_ids": [],
+   "tool_calls": [
+    {
+     "name": "search_docs",
+     "call_id": "call_s1",
+     "arguments": {
+      "query": "export board csv"
+     }
+    }
+   ]
+  }
+ ],
+ "skipped": [],
+ "warnings": []
+}

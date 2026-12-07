@@ -1,0 +1,142 @@
+{
+ "cases": [
+  {
+   "id": "otel-c2c94d60e177",
+   "slice": "imported",
+   "review_status": "draft",
+   "source": "real_trace",
+   "added": "2026-12-07",
+   "user_context": {
+    "persona": "member",
+    "tenant": "harbor",
+    "roles": [
+     "member"
+    ]
+   },
+   "input": "Move the Q3 launch board to the Archive folder.",
+   "trace": {
+    "format_version": "1",
+    "origin": {
+     "system": "otel",
+     "trace_id": "b15f6a7b8c9d4e0f1a2b3c4d5e6f7081",
+     "trace_ids": [
+      "b15f6a7b8c9d4e0f1a2b3c4d5e6f7081"
+     ],
+     "conversation_id": null,
+     "url": null,
+     "captured_at": "2026-11-20T14:02:11.000Z",
+     "importer": "trace_capture 0.1.0",
+     "format": "gen_ai events (older event-based messages)"
+    },
+    "identity": {
+     "user_ref": "sha256:e1f8ae613fdc0040",
+     "tenant": "harbor",
+     "roles": [
+      "member"
+     ],
+     "permissions": [],
+     "source": "span attribute app.tenant, span attribute app.user.roles"
+    },
+    "state_version": {
+     "data": null,
+     "policy": null,
+     "prompt": null,
+     "model": "model-name",
+     "fixture": null
+    },
+    "tool_calls": [
+     {
+      "turn": 1,
+      "step": 1,
+      "call_id": "call_mv_1",
+      "name": "move_board",
+      "arguments": {
+       "board": "q3-launch",
+       "folder": "Archive"
+      },
+      "result": {
+       "moved": true
+      },
+      "result_captured": true,
+      "result_redacted": false,
+      "error": null,
+      "side_effect": "write",
+      "started_at": null,
+      "duration_ms": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "otel-e8369c62c0a0",
+   "slice": "imported",
+   "review_status": "draft",
+   "source": "real_trace",
+   "added": "2026-12-07",
+   "user_context": {
+    "persona": "unknown",
+    "tenant": "harbor"
+   },
+   "input": "What does the Archive folder do?",
+   "trace": {
+    "format_version": "1",
+    "origin": {
+     "system": "otel",
+     "trace_id": "c25a6b7c8d9e4f0a1b2c3d4e5f607182",
+     "trace_ids": [
+      "c25a6b7c8d9e4f0a1b2c3d4e5f607182"
+     ],
+     "conversation_id": null,
+     "url": null,
+     "captured_at": "2026-11-20T14:02:41.000Z",
+     "importer": "trace_capture 0.1.0",
+     "format": "gen_ai events (older event-based messages)"
+    },
+    "identity": {
+     "user_ref": null,
+     "tenant": "harbor",
+     "roles": [],
+     "permissions": [],
+     "source": "span attribute app.tenant"
+    },
+    "state_version": {
+     "data": null,
+     "policy": null,
+     "prompt": null,
+     "model": "model-name",
+     "fixture": null
+    },
+    "tool_calls": []
+   }
+  }
+ ],
+ "outputs": [
+  {
+   "id": "otel-c2c94d60e177",
+   "run": 1,
+   "response": "Done. The Q3 launch board is now in Archive.",
+   "retrieved_doc_ids": [],
+   "cited_doc_ids": [],
+   "tool_calls": [
+    {
+     "name": "move_board",
+     "call_id": "call_mv_1",
+     "arguments": {
+      "board": "q3-launch",
+      "folder": "Archive"
+     }
+    }
+   ]
+  },
+  {
+   "id": "otel-e8369c62c0a0",
+   "run": 1,
+   "response": "It hides boards from the sidebar without deleting them.",
+   "retrieved_doc_ids": [],
+   "cited_doc_ids": [],
+   "tool_calls": []
+  }
+ ],
+ "skipped": [],
+ "warnings": []
+}

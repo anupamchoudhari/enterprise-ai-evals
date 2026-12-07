@@ -52,6 +52,17 @@ This segment is crowded. There are many commercial vendors and a good number of 
 - **Plan for a redaction layer.** Traces from enterprise products contain PII. Redacting it before review is a privacy requirement. In some applications it also reduces labeling bias: in hiring or performance use cases, a reviewer who can see a candidate's name, gender or age can be swayed by it, so those fields should be masked during review.
 - **The same scorers should run offline and on live traffic**, so a failure found in production turns into a regression test without rework.
 
+### Replaying traces
+
+"Replay" means at least four different things in this space, and vendors rarely say which one they mean. The [Zylos research note on replayable agent runtimes](https://zylos.ai/research/2026-04-26-replayable-agent-runtimes/) makes the same point and separates recovery, debug, forensic and evaluation replay. A quick check of the main platforms and some newer tools in November 2026 found these:
+
+- **Viewing a session.** [Langfuse sessions](https://langfuse.com/docs/observability/features/sessions) group traces into a conversation you can "replay" to read. Nothing runs again.
+- **Re-running one model call.** [Arize Phoenix span replay](https://arize.com/docs/phoenix/prompt-engineering/overview-prompts/span-replay) and [Arize AX production replay](https://arize.com/docs/ax/prompts/prompt-playground/production-replay) load one recorded call into a playground to try another prompt or model. Tool calls are out of scope.
+- **Re-running the agent with recorded tool results.** A [LangChain evals workshop sample](https://github.com/langchain-samples/evals-workshop/pull/3) serves recorded tool outputs matched on tool name and arguments, and reports misses. Kitaru, described in a [ZenML comparison](https://www.zenml.io/blog/braintrust-vs-langfuse) written by Kitaru's author, does the same with a policy for misses: stop, return an error, or call the real tool. The open-source [agent-replay](https://github.com/xeeshan16/agent-replay) reads OpenTelemetry GenAI traces, blocks unrecorded writes and stops at the first point where the new run diverges. Rewind, described by [its author](https://dev.to/risjai/i-use-langfuse-for-tracing-heres-why-i-added-rewind-for-debugging-357p), serves the first steps from cache and runs the rest live.
+- **Running from a reset state.** Agent benchmarks such as τ-bench start every run from a seeded database. Trace tools generally leave this to the team.
+
+**PM lens.** Before trusting a replayed result, ask what happens when the new run makes a call the old one never made. If the answer is "it calls the live system" or "a mock answers", the replay is a new trial and may not be a fair comparison. None of the tools checked labels each case with how faithful a re-run can be, or lists what is missing from the trace to make it faithful. agent-replay comes closest, with a flag when message content wasn't captured.
+
 ## 4. Benchmarks that resemble enterprise work
 
 | Benchmark | What it tests | Why a PM should care |

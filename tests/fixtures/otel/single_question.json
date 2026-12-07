@@ -1,0 +1,141 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "planwise-assistant"
+      }
+     },
+     {
+      "key": "app.data.version",
+      "value": {
+       "stringValue": "planwise-help-2026-11"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "planwise.genai"
+     },
+     "spans": [
+      {
+       "traceId": "7d10b3c291aa4c558f0e2b6f9a0c1d11",
+       "spanId": "a100000000000001",
+       "name": "POST /assist",
+       "kind": 1,
+       "startTimeUnixNano": "1795183331000000000",
+       "attributes": [
+        {
+         "key": "enduser.id",
+         "value": {
+          "stringValue": "u-2231"
+         }
+        },
+        {
+         "key": "app.tenant",
+         "value": {
+          "stringValue": "brightpath"
+         }
+        },
+        {
+         "key": "app.user.roles",
+         "value": {
+          "stringValue": "member"
+         }
+        },
+        {
+         "key": "app.user.permissions",
+         "value": {
+          "stringValue": "[\"boards:read:brightpath\", \"docs:read:help\"]"
+         }
+        }
+       ],
+       "endTimeUnixNano": "1795183333500000000"
+      },
+      {
+       "traceId": "7d10b3c291aa4c558f0e2b6f9a0c1d11",
+       "spanId": "a100000000000002",
+       "name": "retrieval help_center",
+       "kind": 1,
+       "startTimeUnixNano": "1795183331049999872",
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "retrieval"
+         }
+        },
+        {
+         "key": "gen_ai.retrieval.query.text",
+         "value": {
+          "stringValue": "How do I export a board to CSV?"
+         }
+        },
+        {
+         "key": "gen_ai.retrieval.documents",
+         "value": {
+          "stringValue": "[{\"id\": \"help/export-board\", \"score\": 0.93}, {\"id\": \"help/import-csv\", \"score\": 0.71}]"
+         }
+        }
+       ],
+       "endTimeUnixNano": "1795183331300000000",
+       "parentSpanId": "a100000000000001"
+      },
+      {
+       "traceId": "7d10b3c291aa4c558f0e2b6f9a0c1d11",
+       "spanId": "a100000000000003",
+       "name": "chat model-name",
+       "kind": 3,
+       "startTimeUnixNano": "1795183331349999872",
+       "attributes": [
+        {
+         "key": "gen_ai.provider.name",
+         "value": {
+          "stringValue": "provider"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "model-name"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "model-name-2026-10"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"How do I export a board to CSV?\"}]}]"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Open the board, choose the board menu, then Export, then CSV.\"}]}]"
+         }
+        }
+       ],
+       "endTimeUnixNano": "1795183333400000000",
+       "parentSpanId": "a100000000000001"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

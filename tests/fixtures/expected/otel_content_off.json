@@ -1,0 +1,111 @@
+{
+ "cases": [
+  {
+   "id": "otel-b389ce9e686f",
+   "slice": "imported",
+   "review_status": "draft",
+   "source": "real_trace",
+   "added": "2026-12-07",
+   "user_context": {
+    "persona": "billing_admin",
+    "tenant": "northwind",
+    "roles": [
+     "billing_admin"
+    ]
+   },
+   "turns": [
+    {
+     "user": ""
+    },
+    {
+     "user": "So will the second charge be refunded?"
+    }
+   ],
+   "trace": {
+    "format_version": "1",
+    "origin": {
+     "system": "otel",
+     "trace_id": "8e2c3d4e5f6a4b7c8d9e0f1a2b3c4d5e",
+     "trace_ids": [
+      "8e2c3d4e5f6a4b7c8d9e0f1a2b3c4d5e",
+      "9f3d4e5f6a7b4c8d9e0f1a2b3c4d5e6f"
+     ],
+     "conversation_id": "conv-204",
+     "url": null,
+     "captured_at": "2026-11-20T14:02:11.000Z",
+     "importer": "trace_capture 0.1.0",
+     "format": "gen_ai spans without message content (semantic conventions 1.45.0)"
+    },
+    "identity": {
+     "user_ref": "sha256:2194231de28e170b",
+     "tenant": "northwind",
+     "roles": [
+      "billing_admin"
+     ],
+     "permissions": [],
+     "source": "span attribute app.tenant, span attribute app.user.roles"
+    },
+    "state_version": {
+     "data": null,
+     "policy": null,
+     "prompt": null,
+     "model": "model-name-2026-10",
+     "fixture": null
+    },
+    "tool_calls": [
+     {
+      "turn": 1,
+      "step": 1,
+      "call_id": "call_inv_1",
+      "name": "get_invoices",
+      "arguments": null,
+      "result": null,
+      "result_captured": false,
+      "result_redacted": false,
+      "error": null,
+      "side_effect": "read",
+      "started_at": "2026-11-20T14:02:12.000Z",
+      "duration_ms": 400.0
+     }
+    ]
+   }
+  }
+ ],
+ "outputs": [
+  {
+   "id": "otel-b389ce9e686f",
+   "run": 1,
+   "turns": [
+    {
+     "retrieved_doc_ids": [],
+     "cited_doc_ids": [],
+     "tool_calls": [
+      {
+       "name": "get_invoices",
+       "call_id": "call_inv_1",
+       "arguments": null
+      }
+     ]
+    },
+    {
+     "response": "Yes. The duplicate charge will be refunded within 5 business days.",
+     "retrieved_doc_ids": [],
+     "cited_doc_ids": [],
+     "tool_calls": []
+    }
+   ]
+  }
+ ],
+ "skipped": [
+  {
+   "source": "otel",
+   "trace_ids": [
+    "a04e5f6a7b8c4d9e0f1a2b3c4d5e6f70"
+   ],
+   "conversation_id": null,
+   "reason": "reply_not_recorded",
+   "message": "Reply not recorded: the call finished but content capture was off. This is a tracing gap."
+  }
+ ],
+ "warnings": []
+}

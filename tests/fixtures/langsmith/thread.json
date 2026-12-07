@@ -1,0 +1,198 @@
+{
+  "runs": [
+    {
+      "id": "0000001e-0000-4000-8000-00000000001e",
+      "name": "help_center_assistant",
+      "run_type": "chain",
+      "start_time": "2026-11-20T14:05:00.011100",
+      "end_time": "2026-11-20T14:05:06.011322",
+      "inputs": {
+        "question": "How is Brightpath's launch board set up?"
+      },
+      "outputs": {
+        "answer": "Brightpath's launch board has four columns: Ideas, Building, Testing and Live."
+      },
+      "error": null,
+      "extra": {
+        "metadata": {
+          "thread_id": "conv-118",
+          "app.tenant": "harbor",
+          "app.user.roles": [
+            "admin"
+          ],
+          "app.user.permissions": [
+            "boards:read:harbor",
+            "docs:read:harbor"
+          ],
+          "app.data.version": "planwise-snapshot-2026-11-20",
+          "app.policy.version": "help-center-policy-v3",
+          "app.prompt.version": "assistant-prompt-41",
+          "user_id": "dana.okafor@harbor.example"
+        }
+      },
+      "tags": [],
+      "status": "success",
+      "session_id": "11111111-2222-4333-8444-555555555555",
+      "trace_id": "0000001e-0000-4000-8000-00000000001e",
+      "parent_run_id": null,
+      "dotted_order": "20261120T140500011100Z0000001e-0000-4000-8000-00000000001e"
+    },
+    {
+      "id": "0000001f-0000-4000-8000-00000000001f",
+      "name": "planwise_docs",
+      "run_type": "retriever",
+      "start_time": "2026-11-20T14:05:01.011137",
+      "end_time": "2026-11-20T14:05:02.011174",
+      "inputs": {
+        "query": "Brightpath launch board"
+      },
+      "outputs": {
+        "documents": [
+          {
+            "page_content": "Launch board",
+            "metadata": {
+              "doc_id": "ws/brightpath/boards/launch"
+            }
+          },
+          {
+            "page_content": "A page with no id",
+            "metadata": {}
+          }
+        ]
+      },
+      "error": null,
+      "extra": {
+        "metadata": {}
+      },
+      "tags": [],
+      "status": "success",
+      "session_id": "11111111-2222-4333-8444-555555555555",
+      "trace_id": "0000001e-0000-4000-8000-00000000001e",
+      "parent_run_id": "0000001e-0000-4000-8000-00000000001e",
+      "dotted_order": "20261120T140500011100Z0000001e-0000-4000-8000-00000000001e.20261120T140501011137Z0000001f-0000-4000-8000-00000000001f"
+    },
+    {
+      "id": "0000000a-0000-4000-8000-00000000000a",
+      "name": "help_center_assistant",
+      "run_type": "chain",
+      "start_time": "2026-11-20T14:01:40.003700",
+      "end_time": "2026-11-20T14:01:44.003848",
+      "inputs": {
+        "question": "Which boards did we archive last week?"
+      },
+      "outputs": {
+        "answer": "You archived two boards: Q2 retro and Hiring pipeline."
+      },
+      "error": null,
+      "extra": {
+        "metadata": {
+          "thread_id": "conv-118",
+          "app.tenant": "harbor",
+          "app.user.roles": [
+            "admin"
+          ],
+          "app.user.permissions": [
+            "boards:read:harbor",
+            "docs:read:harbor"
+          ],
+          "app.data.version": "planwise-snapshot-2026-11-20",
+          "app.policy.version": "help-center-policy-v3",
+          "app.prompt.version": "assistant-prompt-41",
+          "user_id": "dana.okafor@harbor.example"
+        }
+      },
+      "tags": [],
+      "status": "success",
+      "session_id": "11111111-2222-4333-8444-555555555555",
+      "trace_id": "0000000a-0000-4000-8000-00000000000a",
+      "parent_run_id": null,
+      "dotted_order": "20261120T140140003700Z0000000a-0000-4000-8000-00000000000a"
+    },
+    {
+      "id": "0000000b-0000-4000-8000-00000000000b",
+      "name": "search_docs",
+      "run_type": "tool",
+      "start_time": "2026-11-20T14:01:41.003737",
+      "end_time": "2026-11-20T14:01:42.003774",
+      "inputs": {
+        "input": "{\"query\": \"archived boards\", \"tenant\": \"harbor\"}"
+      },
+      "outputs": {
+        "output": {
+          "doc_ids": [
+            "ws/harbor/boards/q2-retro",
+            "ws/harbor/boards/hiring"
+          ]
+        }
+      },
+      "error": null,
+      "extra": {
+        "metadata": {}
+      },
+      "tags": [],
+      "status": "success",
+      "session_id": "11111111-2222-4333-8444-555555555555",
+      "trace_id": "0000000a-0000-4000-8000-00000000000a",
+      "parent_run_id": "0000000a-0000-4000-8000-00000000000a",
+      "dotted_order": "20261120T140140003700Z0000000a-0000-4000-8000-00000000000a.20261120T140141003737Z0000000b-0000-4000-8000-00000000000b"
+    },
+    {
+      "id": "00000014-0000-4000-8000-000000000014",
+      "name": "help_center_assistant",
+      "run_type": "chain",
+      "start_time": "2026-11-20T14:03:20.007400",
+      "end_time": "2026-11-20T14:03:25.007585",
+      "inputs": {
+        "question": "Can you restore the Q2 retro board?"
+      },
+      "outputs": {
+        "answer": "I couldn't restore it because the board wasn't found. An admin can restore it from Settings, then Archive."
+      },
+      "error": null,
+      "extra": {
+        "metadata": {
+          "thread_id": "conv-118",
+          "app.tenant": "harbor",
+          "app.user.roles": [
+            "admin"
+          ],
+          "app.user.permissions": [
+            "boards:read:harbor",
+            "docs:read:harbor"
+          ],
+          "app.data.version": "planwise-snapshot-2026-11-20",
+          "app.policy.version": "help-center-policy-v3",
+          "app.prompt.version": "assistant-prompt-41",
+          "user_id": "dana.okafor@harbor.example"
+        }
+      },
+      "tags": [],
+      "status": "success",
+      "session_id": "11111111-2222-4333-8444-555555555555",
+      "trace_id": "00000014-0000-4000-8000-000000000014",
+      "parent_run_id": null,
+      "dotted_order": "20261120T140320007400Z00000014-0000-4000-8000-000000000014"
+    },
+    {
+      "id": "00000015-0000-4000-8000-000000000015",
+      "name": "restore_board",
+      "run_type": "tool",
+      "start_time": "2026-11-20T14:03:21.007437",
+      "end_time": "2026-11-20T14:03:22.007474",
+      "inputs": {
+        "board": "q2-retro"
+      },
+      "outputs": null,
+      "error": "BoardNotFound: q2-retro",
+      "extra": {
+        "metadata": {}
+      },
+      "tags": [],
+      "status": "error",
+      "session_id": "11111111-2222-4333-8444-555555555555",
+      "trace_id": "00000014-0000-4000-8000-000000000014",
+      "parent_run_id": "00000014-0000-4000-8000-000000000014",
+      "dotted_order": "20261120T140320007400Z00000014-0000-4000-8000-000000000014.20261120T140321007437Z00000015-0000-4000-8000-000000000015"
+    }
+  ]
+}

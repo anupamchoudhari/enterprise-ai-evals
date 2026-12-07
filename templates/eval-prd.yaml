@@ -68,6 +68,11 @@ pass_bars: []
   #   threshold: 0.0
   #   blocking: true
 
+import_rules: {}               # optional: rules checked on traces imported as draft cases (toolkit/trace-capture.md)
+  # canary_strings: []         # marker strings planted in internal-only documents
+  # forbidden_tool_calls: []   # tools the AI must never call
+  # doc_scope: "ws/{tenant}/"  # a doc under another tenant's path is a hard fail
+
 production_signals: []         # mostly "worth it" metrics
   # - name: ""
   #   source: ""

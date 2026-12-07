@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enterprise-ai-evals"
+version = "0.1.0"
+description = "Turn real agent traces into draft eval cases for an Eval PRD"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6.0"]
+
+[project.scripts]
+evals = "trace_capture.cli:main"
+
+[tool.setuptools]
+packages = ["trace_capture", "trace_capture.importers"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

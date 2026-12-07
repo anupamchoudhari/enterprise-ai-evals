@@ -1,0 +1,63 @@
+[
+ {
+  "id": "b1546f07-d5ee-4099-8242-6fa23e405155",
+  "timestamp": "2026-11-20T14:10:31.000Z",
+  "sessionId": null,
+  "userId": "u-3110",
+  "metadata": {
+   "app.tenant": "harbor"
+  },
+  "tags": [
+   "roles:member"
+  ],
+  "observations": [
+   {
+    "id": "ot-agent",
+    "traceId": "b1546f07-d5ee-4099-8242-6fa23e405155",
+    "type": "AGENT",
+    "name": "invoke_agent planwise",
+    "startTime": "2026-11-20T14:10:31.000Z",
+    "endTime": "2026-11-20T14:10:34.000Z",
+    "parentObservationId": null,
+    "level": "DEFAULT",
+    "statusMessage": null,
+    "input": null,
+    "output": null,
+    "metadata": {
+     "attributes": {
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.conversation.id": "conv-310",
+      "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Archive the Q2 board.\"}]}]",
+      "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Done. Q2 is archived.\"}]}]",
+      "gen_ai.response.model": "model-name-2026-10"
+     },
+     "resourceAttributes": {
+      "service.name": "planwise-assistant"
+     }
+    }
+   },
+   {
+    "id": "ot-tool",
+    "traceId": "b1546f07-d5ee-4099-8242-6fa23e405155",
+    "type": "TOOL",
+    "name": "execute_tool move_board",
+    "startTime": "2026-11-20T14:10:32.000Z",
+    "endTime": "2026-11-20T14:10:32.400Z",
+    "parentObservationId": "ot-agent",
+    "level": "DEFAULT",
+    "statusMessage": null,
+    "input": null,
+    "output": null,
+    "metadata": {
+     "attributes": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.tool.name": "move_board",
+      "gen_ai.tool.call.id": "call_m2",
+      "gen_ai.tool.call.arguments": "{\"board\": \"q2\", \"folder\": \"Archive\"}",
+      "gen_ai.tool.call.result": "{\"moved\": true}"
+     }
+    }
+   }
+  ]
+ }
+]

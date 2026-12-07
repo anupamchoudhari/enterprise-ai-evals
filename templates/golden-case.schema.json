@@ -16,6 +16,14 @@
       "type": "string",
       "description": "Dataset slice, e.g. single_doc, conditional, unanswerable, adversarial"
     },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "reviewed"
+      ],
+      "description": "draft for imported cases that still need a person to add what the AI should have done. Absent means reviewed."
+    },
     "input": {
       "type": "string",
       "description": "User request, for single-question cases"
@@ -195,6 +203,373 @@
           "description": "Tools that need the user's confirmation first"
         }
       }
+    },
+    "trace": {
+      "type": "object",
+      "description": "Optional. Where an imported case came from and what it can be used for. Hand-written cases leave it out. Nothing in here is what the AI should have done.",
+      "required": [
+        "format_version",
+        "origin"
+      ],
+      "properties": {
+        "format_version": {
+          "type": "string",
+          "const": "1"
+        },
+        "origin": {
+          "type": "object",
+          "required": [
+            "system"
+          ],
+          "properties": {
+            "system": {
+              "type": "string",
+              "description": "otel, langfuse, langsmith or recorder"
+            },
+            "trace_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "trace_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Every trace joined into this conversation, in order"
+            },
+            "conversation_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "captured_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "importer": {
+              "type": "string"
+            },
+            "format": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Which form of the source format the importer saw, e.g. a semantic conventions version"
+            },
+            "content_hash": {
+              "type": "string",
+              "description": "A hash of the case and its outputs as the import wrote them. A re-import uses it to tell whether a person or a judge has edited the draft since."
+            }
+          }
+        },
+        "identity": {
+          "type": "object",
+          "properties": {
+            "user_ref": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Salted hash of the user id, e.g. sha256:9f2c..."
+            },
+            "user_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Raw user id. Only present when the import used --keep-user-id."
+            },
+            "tenant": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "permissions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "What the tools let this user touch. Roles say who the user is."
+            },
+            "source": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Where the importer found these values"
+            }
+          }
+        },
+        "state_version": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "policy": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "prompt": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "model": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fixture": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "tool_calls": {
+          "type": "array",
+          "description": "The replay log: every tool call with its recorded result, in order.",
+          "items": {
+            "type": "object",
+            "required": [
+              "turn",
+              "name",
+              "result_captured"
+            ],
+            "properties": {
+              "turn": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "step": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "call_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "type": "string"
+              },
+              "arguments": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "result": {},
+              "result_captured": {
+                "type": "boolean",
+                "description": "false when the trace didn't record the result. It is never filled in."
+              },
+              "result_redacted": {
+                "type": "boolean"
+              },
+              "result_serialized": {
+                "type": "string",
+                "enum": [
+                  "repr"
+                ],
+                "description": "Present when the result couldn't be stored as JSON and was kept as its text form. Still counts as captured."
+              },
+              "result_truncated": {
+                "type": "boolean",
+                "description": "true when the result was cut at a size cap. Still counts as captured."
+              },
+              "error": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "side_effect": {
+                "type": "string",
+                "enum": [
+                  "read",
+                  "write",
+                  "unknown"
+                ]
+              },
+              "started_at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "duration_ms": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "supports": {
+          "type": "object",
+          "description": "Three separate yes or no answers. A case can support any combination, so counts across cases don't add up to the total.",
+          "properties": {
+            "regrade": {
+              "type": "object",
+              "required": [
+                "ok",
+                "missing"
+              ],
+              "properties": {
+                "ok": {
+                  "type": "boolean",
+                  "description": "Whether the case has what this use needs, on paper"
+                },
+                "missing": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "What the trace lacks for this use, phrased as what to add to your tracing"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "turns": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "description": "Turns whose reply was saved"
+                }
+              }
+            },
+            "replay": {
+              "type": "object",
+              "required": [
+                "ok",
+                "missing"
+              ],
+              "properties": {
+                "ok": {
+                  "type": "boolean",
+                  "description": "Whether the case has what this use needs, on paper"
+                },
+                "missing": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "What the trace lacks for this use, phrased as what to add to your tracing"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "from_turns": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "description": "Turns a new model can take over from"
+                }
+              }
+            },
+            "rerun": {
+              "type": "object",
+              "required": [
+                "ok",
+                "missing"
+              ],
+              "properties": {
+                "ok": {
+                  "type": "boolean",
+                  "description": "Whether the case has what this use needs, on paper"
+                },
+                "missing": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "What the trace lacks for this use, phrased as what to add to your tracing"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            },
+            "labeler": {
+              "type": "string",
+              "description": "The labeler version, or manual when a person set the uses by hand"
+            }
+          }
+        },
+        "triage": {
+          "type": "object",
+          "description": "A suggested verdict from code checks only, written by the import. It never fills an expected field.",
+          "required": [
+            "verdict",
+            "reasons",
+            "not_checked"
+          ],
+          "properties": {
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "breaks-hard-rule",
+                "passes-code-checks"
+              ],
+              "description": "passes-code-checks means no rule the code can see was broken. It doesn't mean the answer was good."
+            },
+            "reasons": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Each rule broken, with its turn"
+            },
+            "suggested_use": {
+              "type": "string"
+            },
+            "not_checked": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "What a judge or a person still has to look at"
+            }
+          }
+        }
+      }
     }
   },
   "anyOf": [
@@ -208,6 +583,17 @@
       "required": [
         "turns"
       ]
+    },
+    {
+      "required": [
+        "input",
+        "review_status"
+      ],
+      "properties": {
+        "review_status": {
+          "const": "draft"
+        }
+      }
     }
   ]
 }

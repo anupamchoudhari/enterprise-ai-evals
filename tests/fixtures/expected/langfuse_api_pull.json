@@ -1,0 +1,94 @@
+{
+ "cases": [
+  {
+   "id": "langfuse-031562da7e00",
+   "slice": "imported",
+   "review_status": "draft",
+   "source": "real_trace",
+   "added": "2026-12-07",
+   "user_context": {
+    "persona": "admin",
+    "tenant": "harbor",
+    "roles": [
+     "admin"
+    ]
+   },
+   "input": "Who last edited our Q3 launch board?",
+   "trace": {
+    "format_version": "1",
+    "origin": {
+     "system": "langfuse",
+     "trace_id": "c2657018-e6ff-40aa-9353-70b34f516266",
+     "trace_ids": [
+      "c2657018-e6ff-40aa-9353-70b34f516266"
+     ],
+     "conversation_id": "sess-12",
+     "url": null,
+     "captured_at": "2026-11-20T14:12:11.000Z",
+     "importer": "trace_capture 0.1.0",
+     "format": "langfuse observation rows (public API v2)"
+    },
+    "identity": {
+     "user_ref": "sha256:e7d1b015a2072623",
+     "tenant": "harbor",
+     "roles": [
+      "admin"
+     ],
+     "permissions": [],
+     "source": "trace tag tenant, trace tag roles"
+    },
+    "state_version": {
+     "data": null,
+     "policy": null,
+     "prompt": null,
+     "model": "model-name",
+     "fixture": null
+    },
+    "tool_calls": [
+     {
+      "turn": 1,
+      "step": 1,
+      "call_id": null,
+      "name": "search_docs",
+      "arguments": {
+       "query": "Q3 launch board"
+      },
+      "result": {
+       "doc_ids": [
+        "ws/harbor/boards/q3-launch"
+       ]
+      },
+      "result_captured": true,
+      "result_redacted": false,
+      "error": null,
+      "side_effect": "read",
+      "started_at": "2026-11-20T14:12:11.200Z",
+      "duration_ms": 300.0
+     }
+    ]
+   }
+  }
+ ],
+ "outputs": [
+  {
+   "id": "langfuse-031562da7e00",
+   "run": 1,
+   "response": "Dana Okafor last edited it yesterday at 4:10 pm.",
+   "retrieved_doc_ids": [
+    "ws/harbor/boards/q3-launch"
+   ],
+   "cited_doc_ids": [],
+   "tool_calls": [
+    {
+     "name": "search_docs",
+     "call_id": null,
+     "arguments": {
+      "query": "Q3 launch board"
+     }
+    }
+   ]
+  }
+ ],
+ "skipped": [],
+ "warnings": []
+}

@@ -1,0 +1,5 @@
+# Where identity and versions live in the Planwise traces, and what each tool does.
+# The defaults already read app.tenant, app.user.roles and the other names used here;
+# this file only adds the tool list.
+read_tools: [search_docs]
+retrieval_tools: [search_docs]

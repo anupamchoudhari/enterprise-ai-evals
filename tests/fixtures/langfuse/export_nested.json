@@ -1,0 +1,189 @@
+{
+ "id": "3a9c1e7d-0b52-4f6e-9a18-5c2d7e4f1b90",
+ "timestamp": "2026-11-20T14:02:11.000Z",
+ "name": "assist",
+ "userId": "u-2231",
+ "sessionId": null,
+ "input": null,
+ "output": null,
+ "release": "2026.11.3",
+ "version": "v41",
+ "htmlPath": "/project/planwise/traces/3a9c1e7d-0b52-4f6e-9a18-5c2d7e4f1b90",
+ "metadata": {
+  "tenant": "brightpath",
+  "user_roles": [
+   "member"
+  ],
+  "permissions": [
+   "boards:read:brightpath",
+   "docs:read:help"
+  ]
+ },
+ "tags": [
+  "data_version:planwise-help-2026-11",
+  "help-center"
+ ],
+ "observations": [
+  {
+   "id": "o-gen2",
+   "traceId": "3a9c1e7d-0b52-4f6e-9a18-5c2d7e4f1b90",
+   "type": "GENERATION",
+   "name": "answer",
+   "startTime": "2026-11-20T14:02:12.200Z",
+   "endTime": "2026-11-20T14:02:13.900Z",
+   "parentObservationId": "o-agent",
+   "level": "DEFAULT",
+   "statusMessage": null,
+   "input": [
+    {
+     "role": "user",
+     "content": "How do I export a board to CSV?"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "call_s1",
+       "type": "function",
+       "function": {
+        "name": "search_docs",
+        "arguments": "{\"query\": \"export board csv\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_s1",
+     "content": "{\"documents\": [{\"page_content\": \"Open the board menu...\", \"metadata\": {\"id\": \"help/export-board\"}}, {\"page_content\": \"Import from CSV...\", \"metadata\": {\"id\": \"help/import-csv\"}}]}"
+    }
+   ],
+   "output": {
+    "role": "assistant",
+    "content": "Open the board, choose the board menu, then Export, then CSV."
+   },
+   "metadata": {},
+   "model": "model-name-2026-10"
+  },
+  {
+   "id": "o-ret1",
+   "traceId": "3a9c1e7d-0b52-4f6e-9a18-5c2d7e4f1b90",
+   "type": "RETRIEVER",
+   "name": "help_center_index",
+   "startTime": "2026-11-20T14:02:11.920Z",
+   "endTime": "2026-11-20T14:02:12.100Z",
+   "parentObservationId": "o-tool1",
+   "level": "DEFAULT",
+   "statusMessage": null,
+   "input": {
+    "query": "export board csv"
+   },
+   "output": [
+    {
+     "page_content": "Open the board menu...",
+     "metadata": {
+      "id": "help/export-board"
+     }
+    },
+    {
+     "page_content": "Import from CSV...",
+     "metadata": {
+      "id": "help/import-csv"
+     }
+    }
+   ],
+   "metadata": {}
+  },
+  {
+   "id": "o-tool1",
+   "traceId": "3a9c1e7d-0b52-4f6e-9a18-5c2d7e4f1b90",
+   "type": "TOOL",
+   "name": "search_docs",
+   "startTime": "2026-11-20T14:02:11.900Z",
+   "endTime": "2026-11-20T14:02:12.150Z",
+   "parentObservationId": "o-agent",
+   "level": "DEFAULT",
+   "statusMessage": null,
+   "input": {
+    "query": "export board csv"
+   },
+   "output": {
+    "documents": [
+     {
+      "page_content": "Open the board menu...",
+      "metadata": {
+       "id": "help/export-board"
+      }
+     },
+     {
+      "page_content": "Import from CSV...",
+      "metadata": {
+       "id": "help/import-csv"
+      }
+     }
+    ]
+   },
+   "metadata": {
+    "tool_call_id": "call_s1"
+   }
+  },
+  {
+   "id": "o-gen1",
+   "traceId": "3a9c1e7d-0b52-4f6e-9a18-5c2d7e4f1b90",
+   "type": "GENERATION",
+   "name": "plan",
+   "startTime": "2026-11-20T14:02:11.100Z",
+   "endTime": "2026-11-20T14:02:11.900Z",
+   "parentObservationId": "o-agent",
+   "level": "DEFAULT",
+   "statusMessage": null,
+   "input": [
+    {
+     "role": "system",
+     "content": "You are the Planwise assistant."
+    },
+    {
+     "role": "user",
+     "content": "How do I export a board to CSV?"
+    }
+   ],
+   "output": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_s1",
+      "type": "function",
+      "function": {
+       "name": "search_docs",
+       "arguments": "{\"query\": \"export board csv\"}"
+      }
+     }
+    ]
+   },
+   "metadata": {},
+   "model": "model-name-2026-10",
+   "promptName": "help-assistant",
+   "promptVersion": 41
+  },
+  {
+   "id": "o-agent",
+   "traceId": "3a9c1e7d-0b52-4f6e-9a18-5c2d7e4f1b90",
+   "type": "AGENT",
+   "name": "planwise_assistant",
+   "startTime": "2026-11-20T14:02:11.000Z",
+   "endTime": "2026-11-20T14:02:14.000Z",
+   "parentObservationId": null,
+   "level": "DEFAULT",
+   "statusMessage": null,
+   "input": {
+    "question": "How do I export a board to CSV?"
+   },
+   "output": {
+    "answer": "Open the board, choose the board menu, then Export, then CSV."
+   },
+   "metadata": {}
+  }
+ ]
+}

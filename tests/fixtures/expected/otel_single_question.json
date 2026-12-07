@@ -1,0 +1,69 @@
+{
+ "cases": [
+  {
+   "id": "otel-e8efb6404f75",
+   "slice": "imported",
+   "review_status": "draft",
+   "source": "real_trace",
+   "added": "2026-12-07",
+   "user_context": {
+    "persona": "member",
+    "tenant": "brightpath",
+    "roles": [
+     "member"
+    ]
+   },
+   "input": "How do I export a board to CSV?",
+   "trace": {
+    "format_version": "1",
+    "origin": {
+     "system": "otel",
+     "trace_id": "7d10b3c291aa4c558f0e2b6f9a0c1d11",
+     "trace_ids": [
+      "7d10b3c291aa4c558f0e2b6f9a0c1d11"
+     ],
+     "conversation_id": null,
+     "url": null,
+     "captured_at": "2026-11-20T14:02:11.000Z",
+     "importer": "trace_capture 0.1.0",
+     "format": "gen_ai attributes (semantic conventions 1.45.0)"
+    },
+    "identity": {
+     "user_ref": "sha256:addb8e3bd9d18774",
+     "tenant": "brightpath",
+     "roles": [
+      "member"
+     ],
+     "permissions": [
+      "boards:read:brightpath",
+      "docs:read:help"
+     ],
+     "source": "span attribute app.tenant, span attribute app.user.roles, span attribute app.user.permissions"
+    },
+    "state_version": {
+     "data": "planwise-help-2026-11",
+     "policy": null,
+     "prompt": null,
+     "model": "model-name-2026-10",
+     "fixture": null
+    },
+    "tool_calls": []
+   }
+  }
+ ],
+ "outputs": [
+  {
+   "id": "otel-e8efb6404f75",
+   "run": 1,
+   "response": "Open the board, choose the board menu, then Export, then CSV.",
+   "retrieved_doc_ids": [
+    "help/export-board",
+    "help/import-csv"
+   ],
+   "cited_doc_ids": [],
+   "tool_calls": []
+  }
+ ],
+ "skipped": [],
+ "warnings": []
+}

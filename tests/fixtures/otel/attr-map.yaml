@@ -1,0 +1,8 @@
+# Which attributes hold what the GenAI conventions leave out. Keys left out keep their defaults.
+# Each key takes one name or a list. The same file works for every importer.
+tenant: app.tenant
+roles: [app.user.roles, roles]
+permissions: app.user.permissions
+data: app.data.version
+read_tools: [search_docs, get_invoices]
+write_tools: move_board

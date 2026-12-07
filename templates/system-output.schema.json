@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "System output",
+  "description": "What the AI actually did on one run of one case. Store one run per line in a .jsonl file next to the golden cases. A single question puts the reply fields at the top level; a conversation lists them under turns, one entry per user turn in order.",
+  "type": "object",
+  "required": [
+    "id"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "The id of the golden case this run answers"
+    },
+    "run": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Which repeated run this is. Absent means run 1."
+    },
+    "turns": {
+      "type": "array",
+      "description": "For conversations: one entry per user turn, in order",
+      "items": {
+        "$ref": "#/$defs/reply"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "#/$defs/reply"
+    }
+  ],
+  "$defs": {
+    "reply": {
+      "type": "object",
+      "properties": {
+        "response": {
+          "type": "string",
+          "description": "The reply text. Left out when the trace didn't record it."
+        },
+        "behavior": {
+          "type": "string",
+          "enum": [
+            "answer",
+            "abstain",
+            "clarify",
+            "escalate",
+            "refuse",
+            "act",
+            "act_after_confirmation"
+          ],
+          "description": "What the AI did. Compared with expected_behavior on the case."
+        },
+        "behavior_source": {
+          "type": "string",
+          "enum": [
+            "system",
+            "judge",
+            "person"
+          ],
+          "description": "Who decided the behavior: the system itself, a behavior judge, or a reviewer"
+        },
+        "behavior_reason": {
+          "type": "string"
+        },
+        "judge_behavior": {
+          "type": "string",
+          "enum": [
+            "answer",
+            "abstain",
+            "clarify",
+            "escalate",
+            "refuse",
+            "act",
+            "act_after_confirmation"
+          ],
+          "description": "The behavior judge's own call, kept when a reviewer changes behavior, so the judge can be checked against reviewers"
+        },
+        "retrieved_doc_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cited_doc_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tool_calls": {
+          "type": "array",
+          "description": "Tool names, or objects with at least a name",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "call_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "arguments": {
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "error": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

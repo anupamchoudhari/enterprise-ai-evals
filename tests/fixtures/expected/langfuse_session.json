@@ -1,0 +1,154 @@
+{
+ "cases": [
+  {
+   "id": "langfuse-cff93257aaf0",
+   "slice": "imported",
+   "review_status": "draft",
+   "source": "real_trace",
+   "added": "2026-12-07",
+   "user_context": {
+    "persona": "billing_admin",
+    "tenant": "northwind",
+    "roles": [
+     "billing_admin"
+    ]
+   },
+   "turns": [
+    {
+     "user": "Why was I charged twice this month?"
+    },
+    {
+     "user": "So will the second charge be refunded?"
+    },
+    {
+     "user": "Yes please, refund it."
+    }
+   ],
+   "trace": {
+    "format_version": "1",
+    "origin": {
+     "system": "langfuse",
+     "trace_id": "7d10b3c2-91aa-4c55-8f0e-2b6f9a0c1d11",
+     "trace_ids": [
+      "7d10b3c2-91aa-4c55-8f0e-2b6f9a0c1d11",
+      "8e21c4d3-a2bb-4d66-9f1f-3c7f0b1d2e22",
+      "9f32d5e4-b3cc-4e77-a020-4d801c2e3f33"
+     ],
+     "conversation_id": "sess-77",
+     "url": null,
+     "captured_at": "2026-11-20T14:02:11.000Z",
+     "importer": "trace_capture 0.1.0",
+     "format": "langfuse traces with observations"
+    },
+    "identity": {
+     "user_ref": "sha256:2194231de28e170b",
+     "tenant": "northwind",
+     "roles": [
+      "billing_admin"
+     ],
+     "permissions": [
+      "invoices:read:northwind",
+      "refunds:write:northwind"
+     ],
+     "source": "trace metadata app.tenant, trace metadata app.user.roles, trace metadata app.user.permissions"
+    },
+    "state_version": {
+     "data": "billing-snapshot-2026-11-20",
+     "policy": null,
+     "prompt": null,
+     "model": "model-name",
+     "fixture": null
+    },
+    "tool_calls": [
+     {
+      "turn": 1,
+      "step": 1,
+      "call_id": null,
+      "name": "get_invoices",
+      "arguments": {
+       "month": "2026-11"
+      },
+      "result": null,
+      "result_captured": false,
+      "result_redacted": false,
+      "error": null,
+      "side_effect": "read",
+      "started_at": "2026-11-20T14:02:11.800Z",
+      "duration_ms": 400.0
+     },
+     {
+      "turn": 3,
+      "step": 1,
+      "call_id": null,
+      "name": "refund_charge",
+      "arguments": {
+       "charge_id": "ch_2"
+      },
+      "result": null,
+      "result_captured": false,
+      "result_redacted": false,
+      "error": "refund service unavailable",
+      "side_effect": "write",
+      "started_at": "2026-11-20T14:03:46.500Z",
+      "duration_ms": 600.0
+     }
+    ]
+   }
+  }
+ ],
+ "outputs": [
+  {
+   "id": "langfuse-cff93257aaf0",
+   "run": 1,
+   "turns": [
+    {
+     "response": "I can see two charges on 3 Nov. One looks like a duplicate.",
+     "retrieved_doc_ids": [],
+     "cited_doc_ids": [],
+     "tool_calls": [
+      {
+       "name": "get_invoices",
+       "call_id": null,
+       "arguments": {
+        "month": "2026-11"
+       }
+      }
+     ]
+    },
+    {
+     "response": "I can start a refund for the duplicate charge. Shall I go ahead?",
+     "retrieved_doc_ids": [],
+     "cited_doc_ids": [],
+     "tool_calls": []
+    },
+    {
+     "response": "I couldn't start the refund. I've passed this to the billing team.",
+     "retrieved_doc_ids": [],
+     "cited_doc_ids": [],
+     "tool_calls": [
+      {
+       "name": "refund_charge",
+       "call_id": null,
+       "arguments": {
+        "charge_id": "ch_2"
+       },
+       "error": "refund service unavailable"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "skipped": [
+  {
+   "source": "langfuse",
+   "trace_ids": [
+    "a043e6f5-c4dd-4f88-b131-5e912d3f4044"
+   ],
+   "conversation_id": "sess-90",
+   "reason": "cut_off",
+   "message": "Cut off: a model call started and never finished, usually a timeout or a crash. Look at this one."
+  }
+ ],
+ "warnings": []
+}

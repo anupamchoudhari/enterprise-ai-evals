@@ -1,0 +1,92 @@
+{
+ "cases": [
+  {
+   "id": "langfuse-41c8a69352d3",
+   "slice": "imported",
+   "review_status": "draft",
+   "source": "real_trace",
+   "added": "2026-12-07",
+   "user_context": {
+    "persona": "member",
+    "tenant": "harbor",
+    "roles": [
+     "member"
+    ]
+   },
+   "input": "Archive the Q2 board.",
+   "trace": {
+    "format_version": "1",
+    "origin": {
+     "system": "langfuse",
+     "trace_id": "b1546f07-d5ee-4099-8242-6fa23e405155",
+     "trace_ids": [
+      "b1546f07-d5ee-4099-8242-6fa23e405155"
+     ],
+     "conversation_id": "conv-310",
+     "url": null,
+     "captured_at": "2026-11-20T14:10:31.000Z",
+     "importer": "trace_capture 0.1.0",
+     "format": "gen_ai attributes (semantic conventions 1.45.0), via Langfuse"
+    },
+    "identity": {
+     "user_ref": "sha256:e1f8ae613fdc0040",
+     "tenant": "harbor",
+     "roles": [
+      "member"
+     ],
+     "permissions": [],
+     "source": "trace metadata app.tenant, trace tag roles"
+    },
+    "state_version": {
+     "data": null,
+     "policy": null,
+     "prompt": null,
+     "model": "model-name-2026-10",
+     "fixture": null
+    },
+    "tool_calls": [
+     {
+      "turn": 1,
+      "step": 1,
+      "call_id": "call_m2",
+      "name": "move_board",
+      "arguments": {
+       "board": "q2",
+       "folder": "Archive"
+      },
+      "result": {
+       "moved": true
+      },
+      "result_captured": true,
+      "result_redacted": false,
+      "error": null,
+      "side_effect": "write",
+      "started_at": "2026-11-20T14:10:32.000Z",
+      "duration_ms": 400.0
+     }
+    ]
+   }
+  }
+ ],
+ "outputs": [
+  {
+   "id": "langfuse-41c8a69352d3",
+   "run": 1,
+   "response": "Done. Q2 is archived.",
+   "retrieved_doc_ids": [],
+   "cited_doc_ids": [],
+   "tool_calls": [
+    {
+     "name": "move_board",
+     "call_id": "call_m2",
+     "arguments": {
+      "board": "q2",
+      "folder": "Archive"
+     }
+    }
+   ]
+  }
+ ],
+ "skipped": [],
+ "warnings": []
+}

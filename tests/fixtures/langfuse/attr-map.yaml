@@ -1,0 +1,4 @@
+# One attribute map works for every importer. These keys add tool lists to the defaults.
+read_tools: [search_docs, get_invoices]
+write_tools: [refund_charge, move_board]
+retrieval_tools: search_docs

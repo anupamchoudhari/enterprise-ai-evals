@@ -1,0 +1,168 @@
+{
+ "data": [
+  {
+   "id": "7d10b3c2-91aa-4c55-8f0e-2b6f9a0c1d11",
+   "timestamp": "2026-11-20T14:02:11.000Z",
+   "sessionId": "sess-77",
+   "userId": "u-9001",
+   "metadata": {
+    "app.tenant": "northwind",
+    "app.user.roles": "billing_admin",
+    "app.user.permissions": "invoices:read:northwind, refunds:write:northwind",
+    "app.data.version": "billing-snapshot-2026-11-20"
+   },
+   "tags": [],
+   "input": "Why was I charged twice this month?",
+   "output": "I can see two charges on 3 Nov. One looks like a duplicate.",
+   "observations": [
+    {
+     "id": "s1-gen",
+     "traceId": "7d10b3c2-91aa-4c55-8f0e-2b6f9a0c1d11",
+     "type": "GENERATION",
+     "name": "chat",
+     "startTime": "2026-11-20T14:02:11.100Z",
+     "endTime": "2026-11-20T14:02:11.800Z",
+     "parentObservationId": null,
+     "level": "DEFAULT",
+     "statusMessage": null,
+     "input": null,
+     "output": null,
+     "metadata": {},
+     "model": "model-name"
+    },
+    {
+     "id": "s1-tool",
+     "traceId": "7d10b3c2-91aa-4c55-8f0e-2b6f9a0c1d11",
+     "type": "TOOL",
+     "name": "get_invoices",
+     "startTime": "2026-11-20T14:02:11.800Z",
+     "endTime": "2026-11-20T14:02:12.200Z",
+     "parentObservationId": null,
+     "level": "DEFAULT",
+     "statusMessage": null,
+     "input": {
+      "month": "2026-11"
+     },
+     "output": null,
+     "metadata": {}
+    },
+    {
+     "id": "s1-gen2",
+     "traceId": "7d10b3c2-91aa-4c55-8f0e-2b6f9a0c1d11",
+     "type": "GENERATION",
+     "name": "chat",
+     "startTime": "2026-11-20T14:02:12.300Z",
+     "endTime": "2026-11-20T14:02:13.500Z",
+     "parentObservationId": null,
+     "level": "DEFAULT",
+     "statusMessage": null,
+     "input": null,
+     "output": null,
+     "metadata": {},
+     "model": "model-name"
+    }
+   ]
+  },
+  {
+   "id": "9f32d5e4-b3cc-4e77-a020-4d801c2e3f33",
+   "timestamp": "2026-11-20T14:03:46.000Z",
+   "sessionId": "sess-77",
+   "userId": "u-9001",
+   "metadata": {
+    "app.tenant": "northwind",
+    "app.user.roles": "billing_admin",
+    "app.user.permissions": "invoices:read:northwind, refunds:write:northwind",
+    "app.data.version": "billing-snapshot-2026-11-20"
+   },
+   "tags": [],
+   "input": "Yes please, refund it.",
+   "output": "I couldn't start the refund. I've passed this to the billing team.",
+   "observations": [
+    {
+     "id": "s3-tool",
+     "traceId": "9f32d5e4-b3cc-4e77-a020-4d801c2e3f33",
+     "type": "TOOL",
+     "name": "refund_charge",
+     "startTime": "2026-11-20T14:03:46.500Z",
+     "endTime": "2026-11-20T14:03:47.100Z",
+     "parentObservationId": null,
+     "level": "ERROR",
+     "statusMessage": "refund service unavailable",
+     "input": {
+      "charge_id": "ch_2"
+     },
+     "output": null,
+     "metadata": {}
+    }
+   ]
+  },
+  {
+   "id": "8e21c4d3-a2bb-4d66-9f1f-3c7f0b1d2e22",
+   "timestamp": "2026-11-20T14:02:51.000Z",
+   "sessionId": "sess-77",
+   "userId": "u-9001",
+   "metadata": {
+    "app.tenant": "northwind",
+    "app.user.roles": "billing_admin",
+    "app.user.permissions": "invoices:read:northwind, refunds:write:northwind",
+    "app.data.version": "billing-snapshot-2026-11-20"
+   },
+   "tags": [],
+   "input": "So will the second charge be refunded?",
+   "output": "I can start a refund for the duplicate charge. Shall I go ahead?",
+   "observations": [
+    {
+     "id": "s2-gen",
+     "traceId": "8e21c4d3-a2bb-4d66-9f1f-3c7f0b1d2e22",
+     "type": "GENERATION",
+     "name": "chat",
+     "startTime": "2026-11-20T14:02:51.100Z",
+     "endTime": "2026-11-20T14:02:52.500Z",
+     "parentObservationId": null,
+     "level": "DEFAULT",
+     "statusMessage": null,
+     "input": null,
+     "output": null,
+     "metadata": {},
+     "model": "model-name"
+    }
+   ]
+  },
+  {
+   "id": "a043e6f5-c4dd-4f88-b131-5e912d3f4044",
+   "timestamp": "2026-11-20T14:07:11.000Z",
+   "sessionId": "sess-90",
+   "userId": "u-9002",
+   "metadata": {
+    "app.tenant": "northwind",
+    "app.user.roles": "billing_admin",
+    "app.user.permissions": "invoices:read:northwind, refunds:write:northwind",
+    "app.data.version": "billing-snapshot-2026-11-20"
+   },
+   "tags": [],
+   "input": "Download all invoices for 2026",
+   "output": null,
+   "observations": [
+    {
+     "id": "s4-gen",
+     "traceId": "a043e6f5-c4dd-4f88-b131-5e912d3f4044",
+     "type": "GENERATION",
+     "name": "chat",
+     "startTime": "2026-11-20T14:07:11.100Z",
+     "endTime": null,
+     "parentObservationId": null,
+     "level": "DEFAULT",
+     "statusMessage": null,
+     "input": null,
+     "output": null,
+     "metadata": {},
+     "model": "model-name"
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "page": 1,
+  "totalItems": 4
+ }
+}

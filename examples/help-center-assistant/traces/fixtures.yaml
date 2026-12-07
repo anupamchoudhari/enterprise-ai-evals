@@ -1,0 +1,5 @@
+# Data snapshots a sandbox can restore, and write tools that are safe to run in it.
+fixtures:
+  - data_version: planwise-snapshot-2026-11-20
+    restore: fixtures/planwise-2026-11-20.sql
+sandboxed_tools: []

@@ -1,0 +1,51 @@
+{
+ "data": [
+  {
+   "id": "api-root",
+   "traceId": "c2657018-e6ff-40aa-9353-70b34f516266",
+   "type": "SPAN",
+   "name": "assist",
+   "startTime": "2026-11-20T14:12:11.000Z",
+   "endTime": "2026-11-20T14:12:13.000Z",
+   "parentObservationId": null,
+   "level": "DEFAULT",
+   "statusMessage": null,
+   "input": "\"Who last edited our Q3 launch board?\"",
+   "output": "\"Dana Okafor last edited it yesterday at 4:10 pm.\"",
+   "metadata": {},
+   "traceName": "assist",
+   "tags": [
+    "tenant:harbor",
+    "roles:admin"
+   ],
+   "release": "2026.11.3",
+   "userId": "u-1001",
+   "sessionId": "sess-12"
+  },
+  {
+   "id": "api-tool",
+   "traceId": "c2657018-e6ff-40aa-9353-70b34f516266",
+   "type": "TOOL",
+   "name": "search_docs",
+   "startTime": "2026-11-20T14:12:11.200Z",
+   "endTime": "2026-11-20T14:12:11.500Z",
+   "parentObservationId": "api-root",
+   "level": "DEFAULT",
+   "statusMessage": null,
+   "input": "{\"query\": \"Q3 launch board\"}",
+   "output": "{\"doc_ids\": [\"ws/harbor/boards/q3-launch\"]}",
+   "metadata": {},
+   "traceName": "assist",
+   "tags": [
+    "tenant:harbor",
+    "roles:admin"
+   ],
+   "release": "2026.11.3",
+   "userId": "u-1001",
+   "sessionId": "sess-12"
+  }
+ ],
+ "meta": {
+  "cursor": "cur-2"
+ }
+}
