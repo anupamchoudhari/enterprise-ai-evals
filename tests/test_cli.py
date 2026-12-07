@@ -234,3 +234,45 @@ def test_label_does_not_restamp_a_draft_a_person_edited(tmp_path, capsys):
     run(capsys, "import", WALK / "otel-export.jsonl", "--out", out, "--attr-map", WALK / "attr-map.yaml")
     [case] = load_jsonl(out / "cases.jsonl")
     assert len(case["turns"]) == 2 and case["turns"][0]["expected_behavior"] == "answer"
+
+
+# Salt
+
+def test_import_refuses_without_a_salt(tmp_path, capsys, monkeypatch):
+    monkeypatch.delenv("EVALS_USER_ID_SALT")
+    code, _, err = run(capsys, "import", F / "otel/single_question.json", "--out", tmp_path / "o")
+    assert code == 2 and "EVALS_USER_ID_SALT" in err and "--allow-unsalted" in err
+    assert not (tmp_path / "o").exists()
+
+
+def test_allow_unsalted_imports_and_still_warns(tmp_path, capsys, monkeypatch):
+    monkeypatch.delenv("EVALS_USER_ID_SALT")
+    code, out, _ = run(capsys, "import", F / "otel/single_question.json", "--out", tmp_path, "--allow-unsalted")
+    assert code == 0 and "hashed without a salt" in out
+
+
+# Files that aren't JSON
+
+@pytest.mark.parametrize("name,text", [
+    ("cut.json", '{"resourceSpans": [{"scopeSpans": [\n'),
+    ("cut.jsonl", '{"resourceSpans": [\n{"resourceSpans": []}\n'),
+    ("html.json", "<html>Sign in</html>"),
+])
+def test_malformed_json_gives_a_parse_error(tmp_path, capsys, name, text):
+    (tmp_path / name).write_text(text)
+    code, _, err = run(capsys, "import", tmp_path / name, "--out", tmp_path / "o")
+    assert code == 2 and "isn't valid JSON" in err and "line" in err
+    assert "Couldn't tell which tool" not in err
+
+
+def test_malformed_file_in_a_folder_is_named(tmp_path, capsys):
+    shutil.copy(F / "otel/single_question.json", tmp_path / "b.json")
+    (tmp_path / "a.json").write_text("{not json")
+    code, _, err = run(capsys, "import", tmp_path, "--out", tmp_path / "o")
+    assert code == 2 and "a.json isn't valid JSON" in err
+
+
+def test_valid_json_from_an_unknown_tool_still_says_so(tmp_path, capsys):
+    (tmp_path / "t.json").write_text('{"hello": 1}')
+    code, _, err = run(capsys, "import", tmp_path / "t.json", "--out", tmp_path / "o")
+    assert code == 2 and "Couldn't tell which tool" in err

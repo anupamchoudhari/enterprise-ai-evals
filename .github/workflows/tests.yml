@@ -1,0 +1,45 @@
+# This file is copied into the public repo by the export, so it works in both:
+# it checks every example that is present, and runs the export check only where publish/ exists.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -r requirements-dev.txt
+      - name: Run tests
+        run: pytest -q
+      - name: Every example still returns HOLD
+        run: |
+          for dir in examples/*/; do
+            [ -f "$dir/eval-prd.yaml" ] || continue
+            set +e
+            out=$(python scripts/run_code_graders.py \
+              --prd "$dir/eval-prd.yaml" \
+              --golden "$dir/golden.jsonl" \
+              --outputs "$dir/sample_outputs.jsonl")
+            code=$?
+            set -e
+            echo "$dir"
+            echo "$out" | tail -3
+            if [ "$code" -ne 1 ] || ! echo "$out" | grep -q "HOLD"; then
+              echo "::error::$dir should return HOLD with exit code 1, got exit $code"
+              exit 1
+            fi
+          done
+      - name: The public export still passes its checks
+        if: hashFiles('publish/export_public.py') != ''
+        run: python publish/export_public.py --out "$RUNNER_TEMP/public-export"

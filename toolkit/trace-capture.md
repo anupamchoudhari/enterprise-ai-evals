@@ -176,22 +176,27 @@ See [Choosing Graders](choosing-graders.md) for how much agreement is enough.
 evals import SOURCE... --out DIR [--from otel|langfuse|langsmith|recorder|auto]
     [--attr-map FILE] [--fixtures FILE] [--prd eval-prd.yaml]
     [--tenant T] [--persona P] [--slice S] [--group-by conversation|trace]
-    [--redact module:function|none] [--keep-user-id] [--dry-run]
+    [--redact module:function|none] [--keep-user-id] [--allow-unsalted] [--dry-run]
     [--judge behavior --judge-client module:function]
 evals import --langfuse-session ID --out DIR       # or --langfuse-trace ID
 evals label DIR/cases.jsonl [--fixtures FILE] [--prd eval-prd.yaml]
 evals judge-behavior DIR/cases.jsonl [--judge-client module:function | --report]
 ```
 
-- `--from auto`, the default, works out the tool from each file's top-level keys.
+- `--from auto`, the default, works out the tool from each file's top-level keys. A file that isn't valid JSON or JSON Lines stops the import with the line and column of the problem.
 - `label` works out the three uses again, for when you add a fixture or fix your tracing. With `--prd` it also checks the import rules again; without it the suggested verdicts stay as they are.
 - The Langfuse API pull reads `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and `LANGFUSE_HOST`.
 
 ## Privacy defaults
 
-- User ids are replaced by a salted hash. Set `EVALS_USER_ID_SALT` so the hashes can't be matched back to known ids. The recorder won't start without it. Pass `--keep-user-id` to keep raw ids next to the hash.
-- Emails and phone numbers are masked in user text, replies, tool arguments, results and errors. Masking covers emails and phone numbers only. Names, addresses, account numbers and other personal data stay as written, and so does the tenant, which is often a customer's company name. Pass your own function with `--redact` if your traces hold them, or `--redact none` to turn masking off.
-- Imported files hold real customer conversations. Keep the output folder out of git (add it to `.gitignore`) and store it where your traces are allowed to live.
+- User ids are replaced by a salted hash. Set `EVALS_USER_ID_SALT` so the hashes can't be matched back to known ids. `evals import` and the recorder both refuse to start without it. Pass `--allow-unsalted` to import anyway, for example on synthetic traces, and `--keep-user-id` to keep raw ids next to the hash.
+- Emails and phone numbers are masked in user text, replies, tool arguments, results and errors. A number counts as a phone number when it is written like one:
+  - with a leading `+` and 10 to 15 digits in all, such as `+44 20 7946 0958` or `+91 98765 43210`
+  - with the area code in brackets, such as `(555) 010-0199`
+  - with dashes or dots, such as `555-010-0199`, `1-555-010-0199` or `555.010.0199`
+
+  Numbers split only by spaces, such as `123 456 7890`, and signed figures under 10 digits, such as `+15 000`, are left alone so figures in query results and tables stay as they are, and numbers stored as JSON numbers are never touched. Masking covers emails and phone numbers only. Names, addresses, account numbers and other personal data stay as written, and so does the tenant, which is often a customer's company name. Pass your own function with `--redact` if your traces hold them, or `--redact none` to turn masking off.
+- Imported files hold real customer conversations. Keep the output folder out of git and store it where your traces are allowed to live. This repo's `.gitignore` already covers `my-traces/`, the folder used above. In your own repo, add your `--out` folder to `.gitignore`.
 - Nothing is sent anywhere, except the judge prompts to the model you plug in.
 
 ## The recorder

@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import importlib
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Optional
@@ -21,6 +22,7 @@ from . import __version__
 from .attr_map import load_attr_map
 from .base import ImportOptions, ImportResult
 from .behavior_judge import agreement_report, judge_all, load_prompt
+from .convert import SALT_ENV
 from .io import _rewrite, load_jsonl, restamp, untouched_drafts
 from .labeler import load_fixtures, make_labeler, relabel
 from .triage import BREAKS, load_import_rules, triage_all
@@ -35,17 +37,18 @@ class CLIError(Exception):
 # Detecting the format
 
 def _first_value(path: Path):
+    """The file's JSON document, or its first line for JSON Lines. A file that is neither is an error."""
     text = path.read_text(encoding="utf-8").strip()
     if not text:
         return None
     try:
         return json.loads(text)
-    except json.JSONDecodeError:
-        first = text.splitlines()[0]
+    except json.JSONDecodeError as whole:
         try:
-            return json.loads(first)
+            return json.loads(text.splitlines()[0])
         except json.JSONDecodeError:
-            return None
+            raise CLIError(f"{path} isn't valid JSON or JSON Lines: {whole.msg} at line {whole.lineno}, "
+                           f"column {whole.colno}. Fix the file or export it again.") from None
 
 
 def _kind_of(value) -> Optional[str]:
@@ -210,6 +213,10 @@ def _redactor(spec: Optional[str]):
 
 
 def cmd_import(args) -> int:
+    if not os.environ.get(SALT_ENV) and not args.allow_unsalted:
+        raise CLIError(f"Set {SALT_ENV} to a long random string before importing. User ids are hashed, and "
+                       "a hash without a salt can be matched back to known ids. Pass --allow-unsalted "
+                       "to import anyway, for example on synthetic traces.")
     attr_map = load_attr_map(args.attr_map) if args.attr_map else None
     options = ImportOptions(tenant=args.tenant, persona=args.persona, slice=args.slice, group_by=args.group_by,
                             redact=_redactor(args.redact), keep_user_id=args.keep_user_id,
@@ -321,6 +328,8 @@ def build_parser() -> argparse.ArgumentParser:
     i.add_argument("--group-by", default="conversation", choices=("conversation", "trace"))
     i.add_argument("--redact", help="module:function run on all text before it is written, or none")
     i.add_argument("--keep-user-id", action="store_true", help="keep raw user ids next to their hash")
+    i.add_argument("--allow-unsalted", action="store_true",
+                   help=f"import without {SALT_ENV}; user id hashes can then be matched back to known ids")
     i.add_argument("--judge", choices=("behavior",), help="run the behavior judge after importing")
     i.add_argument("--judge-client", help="module:function that takes a prompt and returns the model's reply")
     i.add_argument("--judge-prompt", help="your own judge prompt (Markdown with a ```text block, or plain text)")

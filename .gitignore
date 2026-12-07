@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+
+# Imported traces hold real customer conversations. Keep them out of git.
+# my-traces/ is the folder the trace capture guide uses; add your own --out folder here too.
+my-traces/

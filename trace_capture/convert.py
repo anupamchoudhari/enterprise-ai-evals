@@ -34,17 +34,44 @@ SALT_ENV = "EVALS_USER_ID_SALT"
 IMPORTER = f"trace_capture {__version__}"
 
 _EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
-# Phone numbers in common written forms: +44 20 7946 0958, (555) 010-0199,
-# 555-010-0199, 555.010.0199. Dates (2026-11-20), ticket numbers and ids don't match.
+# Phone numbers in common written forms, each with a sign that it is a phone number:
+# - a leading +, then digit groups split by a space, dash, dot or brackets, with 10 to 15
+#   digits in all: +44 20 7946 0958, +91 98765 43210, +33 1 23 45 67 89, +15550100199.
+#   Signed figures under 10 digits, such as +15 000 or +12500000, are left alone.
+# - an area code in brackets: (555) 010-0199
+# - dashes or dots used the same way throughout, with an optional 1 in front:
+#   555-010-0199, 1-555-010-0199, 555.010.0199
+# Numbers split only by spaces (123 456 7890) are left alone, because query results
+# and tables print figures that way. Dates, decimals, ticket numbers and ids don't match.
+_PLUS_PHONE = re.compile(r"(?<![\w/.+-])\+\(?\d+\)?(?:[\s.-]\(?\d+\)?|\(\d+\)\s?\d+)*(?![\w/]|[.,]\d)")
+_DIGIT_GROUP = re.compile(r"\d+\)?")
 _PHONE = re.compile(
-    r"(?<![\w/])(?:\+\d{1,3}[\s.-]?(?:\(?\d{1,4}\)?[\s.-]?){2,4}\d{2,4}"
-    r"|\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4})(?![\w/])"
+    r"(?<![\w/.+-])(?:"
+    r"\(\d{3}\)\s?\d{3}[\s.-]\d{4}"
+    r"|(?:1[.-])?\d{3}([.-])\d{3}\1\d{4}"
+    r")(?![\w/]|[.,]\d)"
 )
+
+
+def _mask_plus_phone(match: re.Match) -> str:
+    """Mask a +number with 10 to 15 digits. Groups at the end that take it past 15,
+    such as a count that follows the number, stay outside the mask."""
+    text = match.group(0)
+    digits, end = 0, 0
+    for group in _DIGIT_GROUP.finditer(text):
+        n = sum(ch.isdigit() for ch in group.group(0))
+        if digits + n > 15:
+            break
+        digits, end = digits + n, group.end()
+    if digits < 10:
+        return text
+    return "[phone]" + text[end:]
 
 
 def default_redact(text: str) -> str:
     """Mask email addresses and phone numbers. Teams with more to hide pass their own function."""
     text = _EMAIL.sub("[email]", text)
+    text = _PLUS_PHONE.sub(_mask_plus_phone, text)
     return _PHONE.sub("[phone]", text)
 
 

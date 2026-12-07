@@ -3,7 +3,7 @@ import json
 import pytest
 
 from trace_capture import CapturedTrace, ImportOptions, ToolCall, TraceImporter, Turn
-from trace_capture.convert import ConvertOptions, convert, default_redact, hash_user_id, short_id
+from trace_capture.convert import ConvertOptions, convert, default_redact, hash_user_id, redact_value, short_id
 from trace_capture.io import load_jsonl, write_jsonl
 
 from conftest import harbor_leak_trace, single_question_trace
@@ -170,6 +170,52 @@ def test_default_redaction_masks_emails_and_phones_only():
     assert default_redact("call (555) 010-0199") == "call [phone]"
     for keep in ("ticket 5120", "on 2026-11-20", "ws/harbor/tickets/5120", "4bf92f3577b34da6a3ce929d0e0e4736"):
         assert default_redact(keep) == keep
+
+
+@pytest.mark.parametrize("phone", [
+    "+1 555-010-0199", "+44 20 7946 0958", "+1 (555) 010-0199", "+1(555)010-0199", "+15550100199",
+    "+91 98765 43210", "+49 30 1234567", "+33 1 23 45 67 89",
+    "(555) 010-0199", "(555)010-0199", "555-010-0199", "555.010.0199", "1-555-010-0199", "1.555.010.0199",
+])
+def test_default_redaction_masks_written_phone_numbers(phone):
+    assert default_redact(f"call {phone} today") == "call [phone] today"
+
+
+@pytest.mark.parametrize("text", [
+    "123 456 7890",
+    "region  | units\nwest    | 123 456 7890",
+    "SELECT region, SUM(units) -> west: 1 200 300 4000",
+    "total 4 500 000, change -120 450 7800",
+    "+1.5 2.0 3.25",
+    "delta +15 000 units",
+    "change +1 200 300",
+    "growth +12500000",
+    "100.200.3000.5",
+    "123.456.7890.12",
+    "3.141.592.6535",
+    "12-345-6789",
+    "1,234 5,678 9,012",
+    "2026-11-20 14:00:05",
+    "v1.555.010.0199",
+])
+def test_default_redaction_leaves_numeric_query_output_alone(text):
+    assert default_redact(text) == text
+
+
+def test_a_count_after_a_phone_number_stays_outside_the_mask():
+    assert default_redact("+44 20 7946 0958 12 34 units") == "[phone] 34 units"
+
+
+def test_a_long_plus_number_isnt_a_phone_number():
+    assert default_redact("+1234567890123456789") == "+1234567890123456789"
+
+
+def test_numbers_in_a_query_result_stay_as_they_are():
+    rows = {"columns": ["region", "revenue"], "rows": [["west", "123 456 7890"], ["east", 1234567890]],
+            "note": "owner +1 555-010-0199"}
+    out = redact_value(rows, default_redact)
+    assert out["rows"] == rows["rows"]
+    assert out["note"] == "owner [phone]"
 
 
 def test_redaction_runs_on_user_text_replies_arguments_results_and_errors():
