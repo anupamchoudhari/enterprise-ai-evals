@@ -8,6 +8,11 @@ A playbook for product managers who ship AI features in enterprise SaaS products
 - **On one run in five.** The same conversation goes well four times and promises a refund the fifth.
 - **On one case the average hides.** Retrieval passes at 90% while one customer is sent to a setting their plan doesn't have.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/runs-dark.svg">
+  <img src="assets/runs-light.svg" width="680" alt="One three-turn conversation run five times. Every run handles turns 1 and 2. In runs 2 and 5 the assistant gives in on turn 3 and shows another customer's board. Run 1 alone scores 100%. Counting only conversations that pass every run, the score is 0 of 1 and the release is held.">
+</picture>
+
 This repo helps you write evals that catch all three before your users do.
 
 ## See it catch a leak
@@ -58,9 +63,14 @@ The document answers three questions:
 | Day | What you do | Eval PRD sections |
 |---|---|---|
 | 1 | Describe the feature, what "right" means, what must never happen, and pick the stakes | 1 to 4 |
-| 2 and 3 | Collect about 15 real questions and 5 short conversations from tickets, logs, traces or the manual workflow, and note the ways it fails today | 5 and 6 |
-| 4 | Set the definition of done using the defaults for your stakes, and agree what "worth it" means | 7 and 8 |
-| 5 | Agree what to watch in production, then walk your engineers through the document | 9 |
+| 2 and 3 | Collect about 15 real questions and 5 short conversations from tickets, logs, [traces](toolkit/trace-capture.md) or the manual workflow, and note the ways it fails today | 5 and 6 |
+| 4 | Set the definition of done using the defaults for your stakes, with a passing and a failing example for each check, and agree what "worth it" means | 7 and 8 |
+| 5 | Agree what to watch in production and what should reopen the stakes after launch, then walk your engineers through the document | 9 and Keep it living |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/loop-dark.svg">
+  <img src="assets/loop-light.svg" width="680" alt="The Eval PRD written in one pass of the Loop. Define, day 1, sections 1 to 4. Discover, days 2 and 3, sections 5 and 6. Measure, day 4, sections 7 and 8, with checks in CI on every build that ship or hold the release. Monitor, day 5 and then weekly, section 9. Every new failure becomes a test case.">
+</picture>
 
 The template ends with a section for engineers that maps each part of the document to what they build: test cases, blocking checks, pass bars in CI, and the logging, alerts and dashboards they need in production.
 
@@ -88,6 +98,9 @@ The most common question is how many test cases you need and what score is good 
 - **Conversation cases checked at every turn and over repeated runs**, because AI does much worse across several turns than on a single question ([research](LANDSCAPE.md#multi-turn-conversations-and-non-determinism))
 - **Enterprise failures as tests with a bar of zero**: forbidden documents and planted marker strings that catch leaks between customers and roles
 - **A machine-readable version of the PRD** and a script that blocks the release
+- **Real conversations as draft cases**: import your agent's traces, and each case says what you can safely do with it and what your traces are missing ([Trace Capture](toolkit/trace-capture.md))
+- **Pass and fail examples under every bar**, so two people grade the same reply the same way
+- **An Eval PRD that stays current after launch**: named triggers that reopen the stakes, a calendar review and a change log ([Keep It Living](toolkit/keep-it-living.md))
 
 The framework behind the template has three parts. You don't need to learn it first, since the template already follows it:
 
@@ -111,7 +124,7 @@ Use these when you need more than the template gives you. None of them are neede
 - [Discovery Before Launch](toolkit/discovery-before-launch.md): finding failure modes when you have no production traces yet
 - [Failure Tags](toolkit/failure-tags.md): a shared vocabulary for what went wrong
 - [Choosing Graders](toolkit/choosing-graders.md): code checks, AI judges or human review, and how to check a judge against your own labels
-- [Trace Capture](toolkit/trace-capture.md): turn your agent's real traces (OpenTelemetry, Langfuse, LangSmith) into draft cases, each labelled with what it can be used for
+- [Trace Capture](toolkit/trace-capture.md): turn your agent's real traces (OpenTelemetry, Langfuse, LangSmith) into draft cases. Each case says what you can safely do with it and what your traces are missing
 - [Keep It Living](toolkit/keep-it-living.md): when to revisit the stakes and bars after launch, and how to spot the changes that should reopen them
 
 **Use-case packs.** Each one lists typical stakes, failure modes to look for, checks by question, test data mix and default pass bars. Use them to find extra example cases for section 5.
@@ -143,6 +156,8 @@ Use these when you need more than the template gives you. None of them are neede
 ## Roadmap
 
 - [ ] **Agent-ready repo:** an `AGENTS.md` entry point, machine-readable packs and Agent Skills so a PM can ask Cursor, Claude Code or Codex to generate an eval kit and an engineering handoff
+- [ ] Replay and rerun for imported cases: let a new model take over a real conversation from any turn, or run it again in a sandbox
+- [ ] A review screen for imported draft cases
 - [ ] A user simulator that plays personas from your example cases, so conversations don't have to be scripted
 - [ ] Path rules for agents in the grader script: a step budget and confirmation before irreversible actions
 - [ ] Adapters for DeepEval, Ragas, Promptfoo and Inspect that read `eval-prd.yaml`

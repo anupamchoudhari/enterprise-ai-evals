@@ -2,13 +2,38 @@
 
 *Used in the **Discover** and **Monitor** stages of [the Loop](../framework/the-loop.md).*
 
-Your best test cases are conversations that already happened. `trace_capture` reads the traces your agent already writes and turns each conversation into a draft case for your Eval PRD, with three labels that say what the case can be used for.
+Your best test cases are conversations that already happened. Trace Capture reads the traces your agent already writes and turns each conversation into a draft case for your Eval PRD.
 
-If you're the PM, hand this page to your engineer. You get your real conversations back as draft cases, with leaks and broken rules already flagged.
+**Each case says what you can safely do with it, and what your traces are missing.** There are three things you might want to do with a real conversation:
 
-Today this repo writes the labels: it says whether each case could be re-graded, replayed or rerun, and what is missing. Re-grading works now, with the grader script. Running a replay or a rerun isn't built yet, so there is no command for it.
+- **Re-grade** it: grade the AI's saved replies again with a new or stricter check. This works today, with the grader script.
+- **Replay** it: let a new model or prompt take over from a chosen turn, with its tool calls answered from what the tools returned the first time. Only the label exists today.
+- **Rerun** it: restore the data the agent saw and run the whole trajectory again in a sandbox. Only the label exists today.
 
-It reads:
+Each case says yes or no to each of the three, and lists what's missing, such as "tool results weren't recorded". That list is what to ask your engineers to add to your tracing.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/trace-capture-dark.svg">
+  <img src="../assets/trace-capture-light.svg" width="680" alt="Traces your agent already writes go through evals import, which makes one draft case per conversation. A person reviews each draft and says what the AI should have done, and kept cases go into the golden set and CI. An illustrative draft case shows a suggested verdict of breaks a hard rule, re-grade yes, replay from turn 2, rerun no, and what is missing: turn 1's tool result and a fixture for the data snapshot.">
+</picture>
+
+## If you're the PM
+
+- **What you get:** your real conversations back as draft cases. Once your Eval PRD lists its [import rules](#suggested-verdicts), leaks and broken rules come already flagged.
+- **What you do:** [review the drafts](#review-the-drafts). Decide what the AI should have done on each turn, keep the ones that broke a rule as regression cases, and use the best ones as example cases in section 5 of your Eval PRD.
+- **What to hand your engineer:** the rest of this page. The import takes one command.
+- **What to raise with your security team:** the imported files hold real customer conversations, and the built-in masking covers only emails and phone numbers. See [Privacy defaults](#privacy-defaults).
+
+## Words used on this page
+
+- **Trace:** the record your agent writes of one request: what the user said, which tools it called, what they returned and what it replied.
+- **Trajectory:** the full run of one conversation, every turn and every tool call in order.
+- **Tenant:** the customer account a user belongs to. In a multi-tenant product, one tenant must never see another's data.
+- **Canary string:** a made-up marker planted in one tenant's documents. If it shows up in a reply to someone else, data leaked.
+- **Attribute map:** a short file that tells the import where your traces keep the tenant, the user's roles and versions, and which tools read or write.
+- **Fixture:** a saved copy of the data the agent ran on, which a sandbox can restore.
+
+## What it reads
 
 - **OpenTelemetry** traces that follow the GenAI semantic conventions, saved as OTLP JSON
 - **Langfuse** exports, or one trace or session pulled from its API
@@ -65,17 +90,33 @@ Three files in the `--out` folder:
 
 Every case is marked `review_status: draft`. The grader counts drafts in the safety checks and leaves them out of behavior accuracy until a person reviews them.
 
-Importing into the same folder again adds new conversations and updates drafts whose trace changed, such as a conversation that grew. A case someone already reviewed is never overwritten.
+Importing into the same folder again adds new conversations and updates drafts whose trace changed, such as a conversation that grew. A draft someone has edited, and any case someone reviewed, is kept as it is, with a warning.
+
+## Review the drafts
+
+There's no review screen yet. You review in the files themselves: open `cases.jsonl` and `outputs.jsonl` in an editor, or load them into a labelling tool such as Argilla. Each output line has the same `id` as its case. Each case is one long line of JSON, so in an editor it helps to turn on a JSON Lines viewer, or ask your engineer to print a case in readable form.
+
+For each draft:
+
+1. **Start with the ones marked "Breaks a hard rule"** (see [Suggested verdicts](#suggested-verdicts)). Keep them as regression cases, so the same failure blocks a later release.
+2. **Read the conversation** in the case and the AI's replies in the output.
+3. **Check `behavior` on each turn of the output** (for a single question, on the output line itself). It says what the AI did: `answer`, `abstain` (said it doesn't know), `clarify` (asked a question), `escalate` (handed off), `refuse`, `act` or `act_after_confirmation`. If the [behavior judge](#the-behavior-judge-optional) filled it in and got it wrong, change it and set `behavior_source` to `person`. Without the judge, fill it in yourself.
+4. **Set `expected_behavior` on each turn of the case** (for a single question, on the case itself) to what the AI should have done. This is your call as the owner of the Eval PRD. Don't copy what the AI did, because then a wrong reply grades as right.
+5. **Remove `review_status: draft`** and move the case into your golden set.
+
+Drafts you haven't reviewed still count in the safety checks, so a leak blocks the release straight away. They count toward accuracy only once a person has reviewed them.
 
 ## The three uses
 
 Each case carries `trace.supports` with three separate yes or no answers. They don't stack. A case can support rerun without replay, so the counts in the summary don't add up to the total.
 
-| Use | What it means | What it needs |
+| Use | What it means | Works today? |
 |---|---|---|
-| **Re-grade** | Grade the saved replies again with a new or changed check | The reply on each turn |
-| **Replay** (label only for now) | A new model could take over from a chosen turn, with its tool calls answered from the recorded results | The earlier turns' messages and replies, each tool call's arguments and result (or error), whether each tool reads or writes, the tenant, and roles or permissions |
-| **Rerun** (label only for now) | The data snapshot could be restored and the whole conversation run again in a sandbox | Each user message, permissions, a data version with a fixture that restores it, and every write tool marked as sandboxed |
+| **Re-grade** | Grade the saved replies again with a new or changed check | Yes, with the grader script |
+| **Replay** | A new model takes over from a chosen turn, with its tool calls answered from the recorded results | Label only |
+| **Rerun** | The data is restored and the whole trajectory runs again in a sandbox | Label only |
+
+[What to add to your tracing](#what-to-add-to-your-tracing) lists what each one needs.
 
 Replay is worked out per turn. If turn 1's tool result is missing, the case can still be replayed from turn 2.
 
@@ -94,9 +135,9 @@ Rerun means "has what it needs on paper". Whether the fixture really restores is
 
 | To support | Add |
 |---|---|
-| Re-grade | Message content capture. With the OpenTelemetry GenAI conventions, that means recording `gen_ai.input.messages` and `gen_ai.output.messages`. |
-| Replay | Tool arguments and results on each tool span (`gen_ai.tool.call.arguments` and `gen_ai.tool.call.result`), the tenant and the user's roles or permissions on the trace, and each tool listed as read or write in the attribute map |
-| Rerun | The user's permissions, the data snapshot the agent ran on, and a fixtures manifest |
+| Re-grade | The user's message and the AI's reply on every turn. With the OpenTelemetry GenAI conventions, that means recording `gen_ai.input.messages` and `gen_ai.output.messages`. |
+| Replay | Everything re-grade needs, plus each tool call's arguments and result or error (`gen_ai.tool.call.arguments` and `gen_ai.tool.call.result`), the tenant, the user's roles or permissions, and each tool listed as read or write in the attribute map |
+| Rerun | Each user message, the user's permissions, the data version the agent ran on, a fixture that restores it, and every write tool marked safe to run in the sandbox |
 
 The **attribute map** says where your traces keep identity and versions, and what each tool does. One file works for every importer:
 
@@ -135,7 +176,7 @@ Each draft then gets `trace.triage`:
 - **Breaks a hard rule**: another tenant's doc surfaced, a canary leaked, a forbidden tool was called, a tool errored, or the conversation ended before the user's last message got a reply. Keep these as regression cases.
 - **Passes the code checks**: nothing the code can see went wrong. That says nothing yet about whether the answer was right, so `not_checked` lists what a judge or a person still has to look at.
 
-The import also copies the rules onto each draft (`canary_strings`, `forbidden_tool_calls`, and `forbidden_doc_ids` for the out-of-scope docs it saw), so the grader checks them.
+Canary strings are the planted markers described in [Words used on this page](#words-used-on-this-page). The import also copies the rules onto each draft (`canary_strings`, `forbidden_tool_calls`, and `forbidden_doc_ids` for the out-of-scope docs it saw), so the grader checks them.
 
 ## The behavior judge (optional)
 
@@ -156,11 +197,7 @@ evals judge-behavior my-traces/cases.jsonl --judge-client my_judge:call_model   
 
 The prompt is in [`templates/behavior-judge.md`](../templates/behavior-judge.md). Pass `--judge-prompt` to use your own.
 
-The judge's call goes on the output with `behavior_source: judge`. It never becomes `expected_behavior` on its own. To review a draft:
-
-1. Check `behavior` on each turn. If the judge got it wrong, change it and set `behavior_source` to `person`.
-2. Set `expected_behavior` on each turn of the case to what the AI should have done.
-3. Remove `review_status: draft` and move the case into your golden set.
+The judge's call goes on the output with `behavior_source: judge`. It never becomes `expected_behavior` on its own: a person still sets that, as described in [Review the drafts](#review-the-drafts).
 
 Reviewed turns are also labelled examples for the judge. Before you trust its calls in a pass bar, check how often reviewers kept them:
 
@@ -224,4 +261,4 @@ Then `evals import traces/recorded.jsonl --out my-traces`.
 ## Where this comes from
 
 - The OpenTelemetry trace format follows the [GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/), which are still marked as in development. `trace_capture` reads version 1.45.0 and the older event-based messages.
-- Langfuse and LangSmith already let you browse sessions and replay single model calls. What this repo adds is the step into an eval set: one case format across tools, graded against your Eval PRD, with a label on every case that says how faithfully it can be re-graded, replayed or rerun, and what is missing.
+- Langfuse and LangSmith already let you browse sessions and replay single model calls. What this repo adds is the step into an eval set: one case format across tools, graded against your Eval PRD, with a label on every case that says what you can safely do with it (re-grade, replay or rerun) and what your traces are missing.
